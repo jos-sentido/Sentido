@@ -19,16 +19,12 @@
    ═══════════════════════════════════════════════════════════════════════ */
 
 /* ─────────────────── EL EJE DE COLOR ───────────────────
-   Sin referencia del cliente: no se define nada aquí y la propuesta queda
-   100% Sentido (el acento cae en hueso). Con referencia: se sobreescriben
-   ESTOS tokens —y solo estos— en el <style> de la propuesta:
-
-       :root {
-         --acento:       #E1523E;   // color de la marca (marcas puntuales)
-         --acento-trazo: #E1523E;   // tinte del buril atmosférico
-         --acento-alta:  #E1523E;   // fondo de la caja hueso .alta
-         --acento-texto: #0A0A0A;   // texto sobre acento sólido
-       }
+   Sin referencia OFICIAL del prospecto (logo, sitio, IG o manual de marca
+   verificados): no se define nada aquí y la propuesta queda 100% Sentido
+   (el acento cae en hueso). Nunca se inventa ni se supone un color por
+   sector. Con referencia oficial: se define --marca (ver API abajo), con
+   un comentario que diga de dónde salió el hex. #XXXXXX = marcador, no
+   un color: no copiarlo.
 
    Regla de legibilidad: el acento entra como MATERIAL (líneas de buril a
    baja opacidad) y como MARCA PUNTUAL (relleno de rombo, subrayado, un
@@ -47,7 +43,7 @@
 }
 
 /* Sobre papel solo se ahonda el TEXTO de color, lo justo para leerse sobre el
-   crema — sigue siendo el coral de la marca, no un café. Los RELLENOS (rombo,
+   crema — sigue siendo el color de la marca, no un café. Los RELLENOS (rombo,
    pleca, caja) se quedan vívidos: el color del prospecto aparece en las dos
    superficies. Sin --marca, el color-mix cae a tinta, que es lo correcto. */
 .papel {
