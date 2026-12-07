@@ -1,6 +1,52 @@
 {
   "proposals": [
     {
+      "slug": "sistema-lily",
+      "tipo": "propuesta",
+      "cliente": "Lily — Sistema de proyectos con IA",
+      "fecha": "2026-12-07",
+      "estatus": "nueva",
+      "trabajo": "produccion",
+      "historial": [],
+      "serviciosDisponibles": [
+        {
+          "id": "fase0",
+          "nombre": "Fase 0 · Levantamiento, definición funcional y comparativo de motores de render (sin costo al contratar Fase 1)",
+          "precio": 0,
+          "tipo": "unico"
+        },
+        {
+          "id": "fase1",
+          "nombre": "Fase 1 · Núcleo: CRM por etapas, expediente con versiones, estudio de renders IA, catálogo de acabados, comunicación interna y tablero (desde)",
+          "precio": 110000,
+          "tipo": "unico"
+        },
+        {
+          "id": "fase2",
+          "nombre": "Fase 2 · Cerebro indexado, asistente conversacional, asistente administrativo y módulo de obra/entregas",
+          "precio": 40000,
+          "tipo": "unico"
+        },
+        {
+          "id": "operacion",
+          "nombre": "Operación mensual (hospedaje, respaldos, soporte y mejoras)",
+          "precio": 9000,
+          "tipo": "mensual"
+        }
+      ],
+      "serviciosSeleccionados": [],
+      "notas": "Borrador v1 (ronda automática, 7 dic 2026). Vendedora: Pao. Empresa que produce muebles: sistema de gestión de proyectos con IA (CRM por etapas, renders desde planos con edición precisa vía Higgsfield u alternativa, control de versiones, catálogo de acabados con liga al taller, cerebro + asistente conversacional que acciona, obra/estimaciones de los martes). Precios por precedente (perforaciones-zacatecas: Fase 01 $110k, Fase 02 $40k, mantenimiento $9k; grupo-louva: definición funcional sin costo). Consumo de IA aparte: esquema A (cuenta del cliente) o B (Sentido gestiona a costo). Sin marca oficial del prospecto: 100% Sentido. CTA a WhatsApp de Pao + formulario.",
+      "proximoPaso": "Revisión de Jos del borrador v1 (lpc / pac)",
+      "fechaSeguimiento": null,
+      "bitacora": [],
+      "asana": {
+        "tarea_gid": "1221251053747844",
+        "madre_gid": "1221251053747840",
+        "vendedor_tarea_gid": "1221251053747842",
+        "vendedor_gid": "1220224293380577"
+      }
+    },
+    {
       "slug": "ia-hazboom-video",
       "tipo": "propuesta",
       "cliente": "IA HAZBOOM — Video comercial",

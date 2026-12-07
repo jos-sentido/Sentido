@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Propuesta · Sistema de proyectos con IA para Lily</title>
+<meta name="description" content="Sistema de gestión de proyectos con IA para una empresa de muebles: CRM por etapas, renders desde planos, control de versiones, catálogo de acabados y un asistente que consulta y acciona. Propuesta de Sentido." />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="/assets/favicon.png" />
+<link rel="apple-touch-icon" href="/assets/favicon-180.png" />
+<link rel="stylesheet" href="/sitio/assets/fonts.css" />
+<link rel="stylesheet" href="/sitio/assets/sentido.css" />
+<link rel="stylesheet" href="/assets/propuesta.css?v=2" />
+<style>
+  /* Sin referencia oficial de la marca del prospecto: propuesta 100% Sentido
+     (sin --marca; el acento cae en hueso). */
+
+  .hero-logo { height: 72px; width: auto; margin-bottom: clamp(30px, 4vw, 46px); }
+  @media (min-width: 768px) { .hero-logo { height: 84px; } }
+
+  /* Necesidades: columnas con regla vertical, dos por fila */
+  .necesita { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--linea); }
+  .necesita > div { padding: clamp(22px, 2.6vw, 32px) clamp(18px, 2.4vw, 30px) clamp(22px, 2.6vw, 32px) 0; border-bottom: 1px solid var(--linea); }
+  .necesita > div:nth-child(2n) { padding-left: clamp(18px, 2.4vw, 30px); border-left: 1px solid var(--linea); }
+  .necesita .rotulo { display: block; margin-bottom: 12px; }
+  .necesita h3 { margin-bottom: 10px; }
+  .necesita p { color: var(--hueso-2); font-size: 0.9375rem; line-height: 1.68; max-width: 60ch; }
+  @media (max-width: 760px) {
+    .necesita { grid-template-columns: 1fr; }
+    .necesita > div:nth-child(2n) { padding-left: 0; border-left: none; }
+  }
+
+  /* Recorrido de un proyecto: etapa · qué pasa · qué hace la IA */
+  .etapas { border-top: 1px solid var(--linea); }
+  .etapa { display: grid; grid-template-columns: 64px minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(16px, 3vw, 40px); align-items: baseline; padding: clamp(20px, 2.4vw, 28px) 0; border-bottom: 1px solid var(--linea); }
+  .etapa .n { font-weight: var(--negra); font-size: 1.5rem; color: var(--hueso-4); letter-spacing: -0.03em; }
+  .etapa h4 { margin: 0 0 7px; }
+  .etapa p { font-size: 0.9375rem; line-height: 1.65; color: var(--hueso-2); margin: 0; max-width: 60ch; }
+  .etapa .ia { display: flex; gap: 10px; align-items: baseline; }
+  .etapa .ia::before { content: ''; width: 6px; height: 6px; background: var(--acento-fill); transform: rotate(45deg); flex: 0 0 auto; position: relative; top: -2px; }
+  .etapa .ia p { color: var(--hueso-3); }
+  .etapa .ia strong { color: var(--hueso); font-weight: var(--fuerte); }
+  @media (max-width: 760px) { .etapa { grid-template-columns: 1fr; gap: 8px; } }
+
+  /* Dos esquemas de consumo de IA */
+  .esquemas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--linea); margin-top: clamp(28px, 3vw, 40px); }
+  .esquemas > div { padding: clamp(22px, 2.6vw, 32px) clamp(18px, 2.4vw, 30px) clamp(22px, 2.6vw, 32px) 0; border-bottom: 1px solid var(--linea); }
+  .esquemas > div + div { padding-left: clamp(18px, 2.4vw, 30px); border-left: 1px solid var(--linea); }
+  .esquemas .rotulo { display: block; margin-bottom: 12px; }
+  .esquemas h3 { margin-bottom: 10px; }
+  .esquemas p { color: var(--hueso-2); font-size: 0.9375rem; line-height: 1.68; max-width: 60ch; }
+  @media (max-width: 760px) {
+    .esquemas { grid-template-columns: 1fr; }
+    .esquemas > div + div { padding-left: 0; border-left: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════ NAV ══════════ -->
+<nav class="nav" aria-label="Principal">
+  <div class="nav-int">
+    <a class="marca" href="#inicio" aria-label="Sentido"><img src="/assets/logo-sentido-nombre-light.png" alt="Sentido" /></a>
+    <a class="boton" href="#contacto">Platicar el sistema <span class="fl">→</span></a>
+  </div>
+</nav>
+
+<!-- ══════════ PORTADA ══════════ -->
+<header class="portada" id="inicio">
+  <span class="buril buril--arco" aria-hidden="true"></span>
+  <div class="wrap">
+    <img class="hero-logo" src="/assets/logo-sentido-light.png" alt="Sentido · Branding & Advertising" />
+    <h1><span class="ligera">Del plano al mueble entregado,</span><br>
+      un solo <span class="alta">sistema</span> que recuerda todo.</h1>
+    <p class="sub">Un sistema de gestión de proyectos con inteligencia artificial: cada cliente en su etapa, renders que salen de los planos, la última versión aprobada siempre a la mano y un asistente al que se le puede preguntar y pedir cosas desde el teléfono.</p>
+    <div class="acciones">
+      <a class="boton" href="#contacto">Platicar el sistema <span class="fl">→</span></a>
+      <a class="enlace" href="#inversion">Ver la inversión</a>
+    </div>
+    <div class="meta">
+      <div><span class="rotulo">Preparado para</span><span class="val">Lily</span></div>
+      <div><span class="rotulo">Por</span><span class="val">Sentido · Branding & Advertising</span></div>
+      <div><span class="rotulo">Vigencia</span><span class="val">30 días</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ DECLARACIÓN ══════════ -->
+<section class="declara">
+  <span class="buril buril--arco" aria-hidden="true"></span>
+  <div class="wrap">
+    <p>El problema no es hacer un render más rápido: es que cada cambio vive en un chat distinto. <span class="tenue">La IA solo ayuda si sabe cuál es la última versión aprobada. Por eso primero va el sistema, y la IA trabaja adentro de él.</span></p>
+  </div>
+</section>
+
+<!-- ══════════ LO QUE ESCUCHAMOS — ISLA DE PAPEL ══════════ -->
+<section class="seccion papel" id="contexto">
+  <div class="wrap">
+    <div class="cabeza">
+      <span class="pleca"></span>
+      <h2>Lo que escuchamos.</h2>
+      <p>Hoy la operación depende de que alguien recuerde qué pidió cada cliente, qué versión se aprobó y qué acabado va en cada pieza. Eso funciona mientras hay pocos proyectos. Con más, se vuelve el cuello de botella.</p>
+    </div>
+    <div class="necesita">
+      <div>
+        <span class="rotulo">Diseño y renders</span>
+        <h3>Del plano a la propuesta, sin esperar</h3>
+        <p>Generar renders a partir de los planos de los arquitectos, o de instrucciones, medidas y referencias, con los materiales y acabados reales del catálogo. Menos tiempo y menos costo por propuesta.</p>
+      </div>
+      <div>
+        <span class="rotulo">Control de cambios</span>
+        <h3>Siempre sobre la versión aprobada</h3>
+        <p>Toda la información y las conversaciones de cada cliente en un solo lugar, con reglas para detectar cuando cambia una especificación y para que nadie produzca sobre una versión vieja.</p>
+      </div>
+      <div>
+        <span class="rotulo">Administración</span>
+        <h3>Un asistente que lleva los pendientes</h3>
+        <p>Registrar solicitudes, llenar formularios, armar cotizaciones y enviarlas con autorización, llevar recordatorios y fechas de entrega, y tener a la mano el directorio de carpinterías, constructoras y proveedores.</p>
+      </div>
+      <div>
+        <span class="rotulo">Proyectos y obra</span>
+        <h3>Seguimiento hasta la entrega</h3>
+        <p>Ver cada proyecto por etapa, generar entregables y formatos de Excel solos, y armar las estimaciones de cada martes con su evidencia fotográfica. También los ajustes que llegan después de entregar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ EL RECORRIDO DE UN PROYECTO ══════════ -->
+<section class="seccion seccion--regla" id="recorrido">
+  <div class="wrap">
+    <div class="cabeza">
+      <span class="pleca"></span>
+      <h2>Un proyecto, de punta a punta.</h2>
+      <p>Así recorre el sistema un proyecto típico. En cada etapa queda registro de lo que se decidió, y la IA hace el trabajo repetitivo sin salirse de ese registro.</p>
+    </div>
+    <div class="etapas">
+      <div class="etapa">
+        <span class="n">1</span>
+        <div><h4>Llega el cliente</h4><p>Se abre su expediente en el CRM con lo que necesita, los planos que manda el arquitecto y las referencias.</p></div>
+        <div class="ia"><p><strong>IA:</strong> registra la solicitud a partir del mensaje o la nota de voz y arma el checklist de lo que falta pedir.</p></div>
+      </div>
+      <div class="etapa">
+        <span class="n">2</span>
+        <div><h4>Propuesta y render</h4><p>Del plano sale el render, con materiales y acabados tomados del catálogo digital.</p></div>
+        <div class="ia"><p><strong>IA:</strong> genera el render y permite ediciones precisas sobre él (un acabado, una medida, una pieza) sin rehacerlo completo.</p></div>
+      </div>
+      <div class="etapa">
+        <span class="n">3</span>
+        <div><h4>Ajustes y aprobación</h4><p>Cada cambio queda como una versión nueva, con su conversación, sus archivos y quién lo pidió.</p></div>
+        <div class="ia"><p><strong>IA:</strong> detecta cuándo cambió una especificación y marca cuál es la versión vigente.</p></div>
+      </div>
+      <div class="etapa">
+        <span class="n">4</span>
+        <div><h4>Producción</h4><p>Con el render aprobado pasa a producción. El taller recibe una liga a la ficha con colores y acabados exactos.</p></div>
+        <div class="ia"><p><strong>IA:</strong> arma la cotización y los formatos de producción con los datos aprobados, y los envía solo con autorización.</p></div>
+      </div>
+      <div class="etapa">
+        <span class="n">5</span>
+        <div><h4>Obra y entrega</h4><p>Avances, estimaciones semanales con evidencia fotográfica, ajustes posteriores y el cierre documentado.</p></div>
+        <div class="ia"><p><strong>IA:</strong> junta fotos y avances en la estimación del martes y deja el reporte listo para revisar.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ LOS MÓDULOS ══════════ -->
+<section class="seccion" id="modulos">
+  <div class="wrap">
+    <div class="cabeza">
+      <span class="pleca"></span>
+      <h2>Lo que se construye.</h2>
+      <p>Seis módulos sobre una misma base de datos. Por eso el asistente puede saber todo lo que pasa: no consulta seis herramientas, consulta un solo expediente.</p>
+    </div>
+    <div class="plancha">
+      <article class="renglon">
+        <span class="buril" aria-hidden="true"></span>
+        <div><span class="marco">Módulo</span><h3>CRM por etapas</h3></div>
+        <div><p>Cada oportunidad en su etapa, del primer contacto a la entrega, con su expediente: conversaciones, archivos adjuntos, versiones y comunicación interna entre usuarios.</p></div>
+        <div class="ver">Fase 1</div>
+      </article>
+      <article class="renglon">
+        <span class="buril" aria-hidden="true"></span>
+        <div><span class="marco">Módulo</span><h3>Estudio de renders</h3></div>
+        <div><p>Generación de renders desde planos o instrucciones y edición precisa sobre ellos. Cada render queda guardado en el expediente del cliente, con su historial.</p></div>
+        <div class="ver">Fase 1</div>
+      </article>
+      <article class="renglon">
+        <span class="buril" aria-hidden="true"></span>
+        <div><span class="marco">Módulo</span><h3>Catálogo de materiales y acabados</h3></div>
+        <div><p>Los catálogos digitalizados, para usarlos en los renders y para compartirlos por liga con el taller y evitar errores de producción.</p></div>
+        <div class="ver">Fase 1</div>
+      </article>
+      <article class="renglon">
+        <span class="buril" aria-hidden="true"></span>
+        <div><span class="marco">Módulo</span><h3>Tablero</h3></div>
+        <div><p>Clientes por etapa y por categoría, con acceso directo a cada expediente. Lo que está en diseño, en producción, en obra y por cobrar, de un vistazo.</p></div>
+        <div class="ver">Fase 1</div>
+      </article>
+      <article class="renglon">
+        <span class="buril" aria-hidden="true"></span>
+        <div><span class="marco">Módulo</span><h3>Cerebro y asistente</h3></div>
+        <div><p>El registro de cada oportunidad, indexado para que un modelo de IA lo conozca. Conversacional y desde cualquier dispositivo: responde, edita y acciona dentro del sistema. Incluye cotizaciones con autorización, pendientes y directorio de proveedores.</p></div>
+        <div class="ver">Fase 2</div>
+      </article>
+      <article class="renglon">
+        <span class="buril" aria-hidden="true"></span>
+        <div><span class="marco">Módulo</span><h3>Obra y entregas</h3></div>
+        <div><p>Herramientas sencillas para documentar avances, ajustes y entregas terminadas, y generar las estimaciones semanales y los formatos de Excel. Su uso en obra es opcional para cada usuario.</p></div>
+        <div class="ver">Fase 2</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ RENDERS Y CONSUMO DE IA ══════════ -->
+<section class="seccion" id="consumo">
+  <div class="wrap">
+    <div class="cols cols-fija">
+      <div class="cabeza" style="margin-bottom:0">
+        <span class="pleca"></span>
+        <h2>El motor de renders y lo que consume.</h2>
+      </div>
+      <div>
+        <p class="entrada">Partimos de Higgsfield, que ya trae generación y edición de imagen y se conecta por API. Antes de construir lo comparamos con otras opciones, con planos suyos.</p>
+        <ul class="lista" style="margin-top:22px">
+          <li>Qué tan fiel sale el render a un plano real.</li>
+          <li>Qué tan preciso es editar un detalle sin alterar lo demás.</li>
+          <li>Cuánto cuesta cada render y cada edición.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="esquemas">
+      <div>
+        <span class="rotulo">Esquema A</span>
+        <h3>Con su propia cuenta</h3>
+        <p>Las cuentas de IA quedan a nombre de su empresa, con su método de pago. Pagan directo a cada plataforma lo que consumen y el sistema solo se conecta.</p>
+      </div>
+      <div>
+        <span class="rotulo">Esquema B</span>
+        <h3>Gestionado por Sentido</h3>
+        <p>Nosotros administramos las cuentas y el consumo se factura a costo, sin margen, con un reporte mensual de cuánto se usó y en qué.</p>
+      </div>
+    </div>
+    <p class="tnota">En los dos esquemas el consumo de IA no es honorario de Sentido y va aparte de la inversión. El comparativo de la Fase 0 deja el costo por render medido con sus propios planos.</p>
+  </div>
+</section>
+
+<!-- ══════════ FASES ══════════ -->
+<section class="seccion" id="fases">
+  <div class="wrap">
+    <div class="cabeza">
+      <span class="pleca"></span>
+      <h2>Por fases, para usarlo pronto.</h2>
+      <p>El sistema se usa desde la Fase 1, con proyectos reales. Lo que aprendamos ahí afina la Fase 2, que es la que convierte el registro en un asistente.</p>
+    </div>
+    <div class="pasos">
+      <div class="paso">
+        <span class="paso-n">0</span>
+        <div>
+          <h4 class="paso-t">Levantamiento y definición</h4>
+          <p>Recorremos con ustedes proyectos ya terminados, de principio a fin, para mapear el proceso real. Revisamos catálogos, planos, renders, formatos y las aplicaciones que usan hoy, y corremos el comparativo de motores de render.</p>
+          <span class="rotulo">Dos semanas · entrega la definición funcional y el alcance cerrado</span>
+        </div>
+      </div>
+      <div class="paso">
+        <span class="paso-n">1</span>
+        <div>
+          <h4 class="paso-t">Núcleo del sistema</h4>
+          <p>CRM por etapas con expediente y control de versiones, estudio de renders, catálogo digital de acabados, comunicación interna y tablero. Se monta con sus catálogos y se arranca con proyectos en curso.</p>
+          <span class="rotulo">De diez a doce semanas</span>
+        </div>
+      </div>
+      <div class="paso">
+        <span class="paso-n">2</span>
+        <div>
+          <h4 class="paso-t">Cerebro, asistente y obra</h4>
+          <p>Indexación de todo el registro, asistente conversacional que consulta, edita y acciona, asistente administrativo y módulo de obra y entregas con las estimaciones semanales.</p>
+          <span class="rotulo">De seis a ocho semanas, al cerrar la Fase 1</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ INVERSIÓN — ISLA DE PAPEL ══════════ -->
+<section class="seccion papel" id="inversion">
+  <div class="wrap">
+    <div class="cabeza">
+      <span class="pleca"></span>
+      <h2>Inversión.</h2>
+      <p>El desarrollo es un pago único por fase y el sistema queda como suyo. La operación mensual mantiene el sistema en línea y lo sigue mejorando.</p>
+    </div>
+    <div class="tabla">
+      <div class="tfila cab">
+        <span class="rotulo">Fase</span><span class="rotulo">Qué incluye</span><span class="rotulo" style="text-align:right">Inversión</span>
+      </div>
+      <div class="tfila">
+        <span class="buril" aria-hidden="true"></span>
+        <div class="tfase tcol" data-l="Fase">Fase 0<span class="fnota">Levantamiento</span></div>
+        <p class="tcol" data-l="Qué incluye">Mapeo del proceso con proyectos reales, definición funcional, comparativo de motores de render con costo por imagen y alcance cerrado de la Fase 1.</p>
+        <div class="tprecio tcol" data-l="Inversión">Sin costo<span class="tper">al contratar la Fase 1</span></div>
+      </div>
+      <div class="tfila">
+        <span class="buril" aria-hidden="true"></span>
+        <div class="tfase tcol" data-l="Fase">Fase 1<span class="fnota">Núcleo del sistema</span></div>
+        <p class="tcol" data-l="Qué incluye">CRM por etapas, expediente con versiones, estudio de renders, catálogo de acabados, comunicación interna y tablero. Capacitación del equipo.</p>
+        <div class="tprecio tcol" data-l="Inversión">Desde $110,000<span class="tper">MXN + IVA · único</span></div>
+      </div>
+      <div class="tfila">
+        <span class="buril" aria-hidden="true"></span>
+        <div class="tfase tcol" data-l="Fase">Fase 2<span class="fnota">Cerebro y asistente</span></div>
+        <p class="tcol" data-l="Qué incluye">Cerebro indexado, asistente conversacional que consulta y acciona, asistente administrativo y módulo de obra y entregas.</p>
+        <div class="tprecio tcol" data-l="Inversión">$40,000<span class="tper">MXN + IVA · único</span></div>
+      </div>
+      <div class="tfila total">
+        <span class="buril" aria-hidden="true"></span>
+        <div class="tfase tcol" data-l="Fase">Operación</div>
+        <p class="tcol" data-l="Qué incluye">Hospedaje, respaldos, soporte a usuarios y mejoras continuas. Arranca cuando la Fase 1 entra en uso.</p>
+        <div class="tprecio tcol" data-l="Inversión">$9,000<span class="tper">MXN + IVA · mensual</span></div>
+      </div>
+    </div>
+    <p class="tnota">Forma de pago por fase: 50% al arrancar y 50% contra entrega. El monto final de la Fase 1 se cierra al terminar la Fase 0, sobre la definición funcional. El consumo de IA y las licencias de terceros van aparte, en el esquema que elijan.</p>
+  </div>
+</section>
+
+<!-- ══════════ LO QUE NECESITAMOS ══════════ -->
+<section class="seccion" id="insumos">
+  <div class="wrap">
+    <div class="cols cols-fija">
+      <div class="cabeza" style="margin-bottom:0">
+        <span class="pleca"></span>
+        <h2>Lo que necesitamos de ustedes.</h2>
+      </div>
+      <ul class="lista">
+        <li>Sus catálogos de materiales y acabados en digital, como los tengan hoy.</li>
+        <li>Ejemplos de planos que les mandan los arquitectos y de renders ya aprobados.</li>
+        <li>Sus formatos de Excel, cotizaciones y entregables.</li>
+        <li>El nombre de las aplicaciones que usan hoy, incluida la de reportes de obra.</li>
+        <li>Dos o tres proyectos ya terminados, para recorrer el proceso completo con ustedes.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CIERRE ══════════ -->
+<section class="seccion" id="contacto">
+  <div class="wrap">
+    <div class="cierre">
+      <span class="buril buril--iris" aria-hidden="true"></span>
+      <h2>Empecemos por un proyecto terminado.</h2>
+      <p>Con la propuesta aprobada agendamos la primera sesión de levantamiento esa misma semana. Escríbele a Pao o déjanos tus datos.</p>
+      <div class="acciones" style="margin-top:28px">
+        <a class="boton" href="https://wa.me/5213318046916?text=Hola%20Pao%2C%20revis%C3%A9%20la%20propuesta%20de%20Sentido%20para%20el%20sistema%20de%20proyectos%20con%20IA%20y%20me%20gustar%C3%ADa%20platicar." target="_blank" rel="noopener">Escríbele a Pao por WhatsApp <span class="fl">→</span></a>
+      </div>
+      <form class="forma" id="lead-form" style="margin-top:32px" action="/api/lead" method="POST" novalidate>
+        <div class="rej-forma">
+          <div class="campo"><label class="etiq" for="nombre">Nombre <span class="req">*</span></label><input class="ent" id="nombre" name="nombre" type="text" required /></div>
+          <div class="campo"><label class="etiq" for="empresa">Empresa</label><input class="ent" id="empresa" name="empresa" type="text" /></div>
+          <div class="campo"><label class="etiq" for="correo">Correo <span class="req">*</span></label><input class="ent" id="correo" name="correo" type="email" required /></div>
+          <div class="campo"><label class="etiq" for="tel">WhatsApp</label><input class="ent" id="tel" name="telefono" type="tel" /></div>
+          <div class="campo ancho"><label class="etiq" for="msg">¿Algo que debamos saber antes del levantamiento?</label><textarea class="area" id="msg" name="mensaje"></textarea></div>
+        </div>
+        <div class="pie-forma">
+          <p class="chico apagado">También puedes escribirle directo a Pao por <a class="enlace-txt" href="https://wa.me/5213318046916" target="_blank" rel="noopener">WhatsApp</a>.</p>
+          <button class="boton" type="submit">Enviar <span class="fl">→</span></button>
+        </div>
+        <p class="chico" id="lead-estado" role="status" aria-live="polite" style="margin-top:16px"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PIE ══════════ -->
+<footer class="pie">
+  <span class="buril buril--arco" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="pie-alto">
+      <div class="pie-marca">
+        <img src="/assets/logo-sentido-light.png" alt="Sentido · Branding & Advertising" />
+        <p>Marca, pauta, sitio y CRM en un mismo sistema — para que cada peso invertido produzca ventas y clientes que regresan.</p>
+      </div>
+      <div class="pie-col">
+        <span class="rotulo">Propuesta</span>
+        <ul><li><a href="#contexto">Contexto</a></li><li><a href="#modulos">Módulos</a></li><li><a href="#fases">Fases</a></li><li><a href="#inversion">Inversión</a></li></ul>
+      </div>
+      <div class="pie-col">
+        <span class="rotulo">Contacto</span>
+        <ul><li><a href="mailto:contacto@sentido.mx">contacto@sentido.mx</a></li><li><a href="https://wa.me/5213318046916" target="_blank" rel="noopener">WhatsApp · Pao</a></li></ul>
+      </div>
+      <div class="pie-col">
+        <span class="rotulo">Sentido</span>
+        <ul><li><a href="/sitio">Sitio</a></li></ul>
+      </div>
+    </div>
+    <div class="pie-bajo">
+      <p>© 2026 Sentido</p>
+      <p>Branding / Advertising · Desde 2010</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var f = document.getElementById('lead-form');
+    var st = document.getElementById('lead-estado');
+    if (!f) return;
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!f.nombre.value.trim() || !f.correo.value.trim() || !f.correo.checkValidity()) {
+        st.textContent = 'Escribe tu nombre y un correo válido.';
+        return;
+      }
+      var btn = f.querySelector('button[type=submit]');
+      btn.disabled = true;
+      st.textContent = 'Enviando…';
+      var payload = {
+        Nombre: f.nombre.value.trim(),
+        Empresa: f.empresa.value.trim(),
+        Email: f.correo.value.trim(),
+        WhatsApp: f.telefono.value.trim(),
+        Contexto: f.mensaje.value.trim(),
+        'Necesita apoyo en': 'Sistema de proyectos con IA',
+        Fuente: 'Propuesta · ' + location.pathname,
+        Enviado: new Date().toLocaleString('es-MX')
+      };
+      fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); st.textContent = 'Recibido. Te escribimos pronto a ' + payload.Email + '.'; f.reset(); })
+        .catch(function () { st.textContent = 'No se pudo enviar. Escríbele a Pao por WhatsApp.'; })
+        .then(function () { btn.disabled = false; });
+    });
+  })();
+</script>
+
+</body>
+</html>
