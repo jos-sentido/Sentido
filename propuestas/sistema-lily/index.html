@@ -455,6 +455,33 @@
   .listo b { color: #FFC400; }
   .js-traza .vlinea .v4.ve { display: inline-block; animation: li-entra 0.4s var(--ease); }
   .js-traza .vlinea .v3.antes { border-color: var(--a-ln); font-weight: 400; color: var(--a-mu); }
+  /* ── Notas de voz ── */
+  .voz { margin-top: clamp(48px, 6vw, 80px); }
+  .voz-tit { margin: 10px 0 0; max-width: 30ch; font-size: clamp(1.375rem, 2.4vw, 2rem); }
+  .voz-pasos { position: relative; list-style: none; margin: clamp(24px, 3vw, 36px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); }
+  .voz-pasos::before { content: ''; position: absolute; left: 11px; right: 0; top: 11px; height: 1px; background: var(--linea-2); }
+  .voz-pasos li { position: relative; }
+  .voz-pasos b { position: relative; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #FFC400; color: #0A0A0A; font-size: 0.75rem; }
+  .voz-pasos strong { display: block; margin: 14px 0 6px; color: var(--hueso); font-weight: var(--fuerte); }
+  .voz-pasos p { margin: 0; color: var(--hueso-2); font-size: 0.875rem; line-height: 1.55; }
+  .voz-g { display: grid; grid-template-columns: 1fr 1fr; margin-top: clamp(28px, 3.5vw, 44px); border-top: 1px solid var(--linea); }
+  .voz-g > div { padding: 20px 24px 20px 0; border-bottom: 1px solid var(--linea); }
+  .voz-g > div + div { padding-left: 24px; border-left: 1px solid var(--linea); }
+  .voz-g h4 { margin: 0 0 6px; color: var(--hueso); font-size: 1rem; font-weight: var(--fuerte); }
+  .voz-g p { margin: 0; color: var(--hueso-2); font-size: 0.875rem; line-height: 1.6; }
+  .mo .voz-pasos[data-anima]::before { transform: scaleX(0); transform-origin: left; transition: transform 1.6s var(--ease) 0.2s; }
+  .mo .voz-pasos[data-anima].visto::before { transform: none; }
+  .mo .voz-pasos[data-anima] li { opacity: 0; transform: translateY(10px); transition: opacity 0.5s var(--ease), transform 0.5s var(--ease); transition-delay: calc(var(--d) * 0.35s + 0.2s); }
+  .mo .voz-pasos[data-anima].visto li { opacity: 1; transform: none; }
+  @media (max-width: 900px) {
+    .voz-pasos { grid-template-columns: 1fr 1fr; row-gap: 28px; }
+    .voz-pasos::before { display: none; }
+  }
+  @media (max-width: 600px) {
+    .voz-pasos { grid-template-columns: 1fr; }
+    .voz-g { grid-template-columns: 1fr; }
+    .voz-g > div + div { padding-left: 0; border-left: none; }
+  }
 </style>
 <script>
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('mo');
@@ -872,6 +899,21 @@
           <li style="--d:5"><b>3</b><div><span class="tipo t-act">Actúa con confirmación</span><strong>v4 enviada a la clienta por correo</strong><p>Sale del correo de la empresa con una liga para ver y aprobar la versión, solo después de que el vendedor tocó “Correo”. Queda quién autorizó y cuándo.</p></div></li>
           <li style="--d:7"><b>4</b><div><span class="tipo t-reg">Registra</span><strong>Avance de obra · Torre Lumen</strong><p>La foto entra al reporte semanal y a la estimación del martes.</p></div></li>
         </ol>
+      </div>
+    </div>
+
+    <div class="voz">
+      <span class="rotulo">Notas de voz</span>
+      <h3 class="voz-tit">Se habla en lugar de escribir, y nada se pierde entre chats.</h3>
+      <ol class="voz-pasos" data-anima>
+        <li style="--d:0"><b>1</b><strong>Entra el audio</strong><p>Del equipo, grabado en Telegram o en el chat del sistema. O de la clienta, reenviado desde WhatsApp en dos toques.</p></li>
+        <li style="--d:1"><b>2</b><strong>Se transcribe</strong><p>Voz a texto en segundos, en español de México y con ruido de obra.</p></li>
+        <li style="--d:2"><b>3</b><strong>Se interpreta</strong><p>Detecta si es ajuste, nota, tarea o pregunta y saca proyecto, pieza y acabado del catálogo. Si trae varios temas, los separa.</p></li>
+        <li style="--d:3"><b>4</b><strong>Confirma y guarda</strong><p>“Entendí: Cocina 302, gabinetes bajos en azul marino mate. ¿Lo registro?” El audio original y su texto quedan en el expediente.</p></li>
+      </ol>
+      <div class="voz-g">
+        <div><h4>¿De qué clienta es?</h4><p>Al reenviar desde WhatsApp se pierde quién lo mandó. El vendedor puede agregar una palabra (“302”); si no, el asistente lo deduce por el contenido y sus proyectos activos y lo confirma, o pregunta.</p></div>
+        <div><h4>Cuando no está claro</h4><p>Si un audio es muy largo, mezcla temas o se escucha mal, lo divide o pide aclarar en lugar de suponer. Los audios de clientas son datos personales: se guardan en la infraestructura de la empresa y solo los ve su equipo.</p></div>
       </div>
     </div>
 
