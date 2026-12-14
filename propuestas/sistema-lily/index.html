@@ -467,6 +467,81 @@
   .js-traza .vlinea .v4.ve { display: inline-block; animation: li-entra 0.4s var(--ease); }
   .js-traza .vlinea .v3.antes { border-color: var(--a-ln); font-weight: 400; color: var(--a-mu); }
   @media (max-width: 600px) { .nav .nav-largo { display: none; } }
+  /* ── Leyenda de referencia en renders ── */
+  .ref-leyenda { position: absolute; right: 8px; bottom: 8px; z-index: 3; padding: 3px 7px; background: rgba(10, 10, 10, 0.62); color: #F1EADC; font-size: 0.625rem; letter-spacing: 0.02em; line-height: 1.3; pointer-events: none; white-space: nowrap; }
+  .mini-render .ref-leyenda { left: auto; top: auto; padding: 2px 6px; background: rgba(10, 10, 10, 0.62); color: #F1EADC; font-size: 0.5625rem; font-weight: 400; }
+  /* ── El plano como mapa ── */
+  .pl-bloque { margin-top: clamp(56px, 7vw, 96px); }
+  .pl-intro { max-width: 68ch; }
+  .pl-intro h3 { margin: 10px 0 0; font-size: clamp(1.375rem, 2.4vw, 2rem); }
+  .pl-intro p { margin: 12px 0 0; color: var(--hueso-2); line-height: 1.6; }
+  .plano { --a-bg: #FFFFFF; --a-bg2: #F6F3EC; --a-ln: #E3DCCD; --a-tx: #14130F; --a-mu: #6D675C; --a-mk: #FFC400;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); margin-top: clamp(24px, 3vw, 36px); background: var(--a-bg); color: var(--a-tx); border: 1px solid var(--a-ln); box-shadow: 0 30px 60px -30px rgba(40, 32, 20, 0.35); font-size: 0.8125rem; }
+  .plano .app-tit { display: block; font-size: 0.625rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--a-mu); }
+  .pl-mapa { padding: 16px; border-right: 1px solid var(--a-ln); background: var(--a-bg2); }
+  .pl-barra { display: flex; justify-content: space-between; gap: 10px; }
+  .pl-escala { font-size: 0.6875rem; color: var(--a-mu); }
+  .pl-mapa svg { display: block; width: 100%; height: auto; margin-top: 10px; }
+  .pl-zona rect { fill: rgba(255, 196, 0, 0.05); stroke: #C9BFAE; stroke-width: 1.5; stroke-dasharray: 6 5; transition: fill 0.3s, stroke 0.3s; }
+  .pl-zona text { font-size: 13px; font-weight: 600; fill: var(--a-mu); transition: fill 0.3s; }
+  .pl-zona.on rect { fill: rgba(255, 196, 0, 0.16); stroke: #D9A600; }
+  .pl-zona.on text { fill: var(--a-tx); }
+  .pl-muro { fill: none; stroke: var(--a-tx); stroke-width: 6; stroke-linejoin: miter; }
+  .pl-ventana { fill: #DCE7EE; stroke: var(--a-tx); stroke-width: 1; }
+  .pl-cota path { stroke: var(--a-mu); stroke-width: 1; fill: none; }
+  .pl-cota text { font-size: 11px; fill: var(--a-mu); text-anchor: middle; }
+  .pl-mueble > rect { fill: #EFE9DD; stroke: var(--a-tx); stroke-width: 1.2; }
+  .pl-div { stroke: var(--a-tx); stroke-width: 1; transition: d 0.8s var(--ease); }
+  .pl-seg { fill: transparent; stroke: none; transition: fill 0.4s, x 0.8s var(--ease), width 0.8s var(--ease); }
+  .pl-seg.on { fill: rgba(255, 196, 0, 0.55); }
+  .pl-tarja { fill: #fff; stroke: var(--a-tx); stroke-width: 1; }
+  .pl-parrilla circle { fill: none; stroke: var(--a-tx); stroke-width: 1; }
+  .pl-silla rect { fill: #fff; stroke: var(--a-tx); stroke-width: 1; }
+  .pl-cam { cursor: pointer; outline: none; }
+  .pl-cam .cono { fill: rgba(20, 19, 15, 0.07); stroke: rgba(20, 19, 15, 0.25); stroke-width: 1; transition: fill 0.3s, stroke 0.3s; }
+  .pl-cam circle { fill: var(--a-tx); stroke: #fff; stroke-width: 2; transition: fill 0.3s; }
+  .pl-cam text { font-size: 12px; font-weight: 700; fill: #fff; text-anchor: middle; pointer-events: none; transition: fill 0.3s; }
+  .pl-cam:hover circle, .pl-cam:focus-visible circle { fill: #3A372F; }
+  .pl-cam.on .cono { fill: rgba(255, 196, 0, 0.35); stroke: #D9A600; }
+  .pl-cam.on circle { fill: var(--a-mk); }
+  .pl-cam.on text { fill: var(--a-tx); }
+  .pl-pista { margin: 8px 0 0; font-size: 0.6875rem; color: var(--a-mu); }
+  .pl-panel { padding: 16px; min-width: 0; }
+  .pl-cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+  .pl-cab strong { display: block; margin-top: 3px; font-size: 1.0625rem; font-weight: 700; }
+  .pl-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pl-tabs button { padding: 6px 9px; border: 1px solid var(--a-ln); background: #fff; color: var(--a-mu); font: inherit; font-size: 0.75rem; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+  .pl-tabs button:hover { color: var(--a-tx); border-color: var(--a-tx); }
+  .pl-tabs button.on { background: var(--a-tx); border-color: var(--a-tx); color: #fff; }
+  .pl-render { position: relative; margin-top: 12px; aspect-ratio: 1400 / 788; overflow: hidden; background: #ddd; }
+  .pl-render img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.6s var(--ease); }
+  .pl-render img.on { opacity: 1; }
+  .pl-estado { position: absolute; left: 8px; top: 8px; z-index: 3; padding: 5px 9px; background: rgba(10, 10, 10, 0.86); color: #F1EADC; font-size: 0.6875rem; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+  .pl-estado.ve { opacity: 1; }
+  .pl-estado b { color: #FFC400; font-weight: 600; }
+  .pl-ficha { display: none; margin-top: 12px; }
+  .pl-ficha.on { display: block; }
+  .pl-fcab { display: flex; justify-content: space-between; padding-bottom: 6px; border-bottom: 1px solid var(--a-ln); }
+  .pl-fila { display: flex; justify-content: space-between; gap: 12px; padding: 7px 6px; border-bottom: 1px solid var(--a-ln); transition: background 0.3s; }
+  .pl-fila > span:first-child { color: var(--a-mu); }
+  .pl-fila b { font-weight: 700; }
+  .pl-fila.on { background: #FFF4CC; }
+  .pl-fila b.escribe::after { content: ''; display: inline-block; width: 1px; height: 0.95em; margin-left: 1px; vertical-align: -1px; background: var(--a-tx); animation: parpadea 0.8s steps(1) infinite; }
+  .pl-aviso { margin: 8px 0 0; padding: 7px 9px; background: var(--a-bg2); color: var(--a-tx); font-size: 0.75rem; opacity: 0; transition: opacity 0.4s; }
+  .pl-aviso.ve { opacity: 1; }
+  .pl-notas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(24px, 3vw, 36px); border-top: 1px solid var(--linea); }
+  .pl-notas > div { padding: 18px 22px 18px 0; }
+  .pl-notas > div + div { padding-left: 22px; border-left: 1px solid var(--linea); }
+  .pl-notas h4 { margin: 0 0 6px; font-size: 1rem; font-weight: var(--fuerte); color: var(--hueso); }
+  .pl-notas p { margin: 0; color: var(--hueso-2); font-size: 0.875rem; line-height: 1.6; }
+  @media (max-width: 900px) {
+    .plano { grid-template-columns: minmax(0, 1fr); }
+    .pl-mapa { border-right: none; border-bottom: 1px solid var(--a-ln); }
+    .pl-notas { grid-template-columns: 1fr; }
+    .pl-notas > div { padding: 16px 0; border-bottom: 1px solid var(--linea); }
+    .pl-notas > div + div { padding-left: 0; border-left: none; }
+  }
+  @media (max-width: 600px) { .pl-tabs button { font-size: 0.6875rem; padding: 5px 7px; } .pl-fila { font-size: 0.75rem; } .pl-fcab .app-tit + .app-tit { display: none; } }
   /* ── Notas de voz ── */
   .voz { margin-top: clamp(48px, 6vw, 80px); }
   .voz-tit { margin: 10px 0 0; max-width: 30ch; font-size: clamp(1.375rem, 2.4vw, 2rem); }
@@ -646,7 +721,7 @@
     <div class="fases-clave">
       <span class="rotulo">Se construye en tres fases · cada etiqueta del diagrama indica en cuál</span>
       <div class="fc-rej">
-        <div><span class="fase f1">Fase 1</span><strong>Estudio de renders</strong><small>Entrada, validación, render y ajustes, catálogo y versiones.</small></div>
+        <div><span class="fase f1">Fase 1</span><strong>Estudio de renders</strong><small>Entrada, validación, mapa del plano, render y ajustes, catálogo y versiones.</small></div>
         <div><span class="fase f2">Fase 2</span><strong>Seguimiento comercial</strong><small>Aprobación, conversaciones, tareas y tablero por etapa.</small></div>
         <div><span class="fase f3">Fase 3</span><strong>Asistente y obra</strong><small>El asistente que consulta y acciona, y producción y obra.</small></div>
       </div>
@@ -687,12 +762,13 @@
       <div>
         <p class="entrada">Ningún modelo de IA, por sí solo, garantiza que al cambiar una pieza no se mueva lo demás. Por eso el sistema no le deja esa tarea al modelo: la IA solo trabaja sobre la zona marcada, y el sistema reintegra esa zona sobre el render original.</p>
         <p style="margin-top:18px">Si un ajuste no convence, se regresa a la versión anterior sin perder nada. Y como los modelos de IA son intercambiables, si sale uno mejor se cambia sin rehacer el sistema.</p>
+        <p style="margin-top:18px">Cada render sale con la leyenda “Imagen de referencia”: sirve para decidir cómo se ve. Las medidas que valen son las de la ficha de cada sección del plano; si una medida cambia, el render se actualiza en proporción aproximada, no a escala.</p>
         <p style="margin-top:18px">En la Fase 0 comparamos los motores disponibles con planos suyos: qué tan fiel sale el render, qué tan precisa es la edición y cuánto cuesta cada imagen.</p>
       </div>
     </div>
     <figure class="zona" data-anima aria-label="Edición por zona con renders reales">
       <div>
-        <div class="lienzo"><img src="/propuestas/sistema-lily/img/render-1-original.webp" alt="Render de cocina con alacenas de encino y gabinetes bajos verde salvia" loading="lazy" width="1400" height="792" /></div>
+        <div class="lienzo"><img src="/propuestas/sistema-lily/img/render-1-original.webp" alt="Render de cocina con alacenas de encino y gabinetes bajos verde salvia" loading="lazy" width="1400" height="792" /><span class="ref-leyenda">Imagen de referencia · no a escala</span></div>
         <span class="rotulo">1 · Render aprobado</span>
         <p>La clienta pide cambiar solo el color de los gabinetes bajos.</p>
       </div>
@@ -704,6 +780,7 @@
           <span class="confirma"><span class="si">✓ Confirmar</span><span>Ajustar</span></span>
           <span class="etiqueta" style="left:5.5%;top:54%"><b>1</b>Azul marino mate</span>
           <span class="cursor" aria-hidden="true"><svg class="c-flecha" viewBox="0 0 24 24"><path d="M4 2 L4 19 L8.5 14.8 L11.6 21.5 L14.4 20.2 L11.3 13.6 L17.5 13.6 Z"/></svg><svg class="c-cruz" viewBox="0 0 24 24"><path d="M12 1 V9 M12 15 V23 M1 12 H9 M15 12 H23"/><circle cx="12" cy="12" r="1.6"/></svg></span>
+          <span class="ref-leyenda">Imagen de referencia · no a escala</span>
         </div>
         <span class="rotulo">2 · Se marca la zona y qué cambia</span>
         <p>Se traza un recuadro aproximado y la IA propone el contorno de la pieza; la persona lo confirma o lo corrige. Aquí deja fuera el horno. Después se elige el acabado del catálogo.</p>
@@ -712,6 +789,7 @@
         <div class="lienzo barrido">
           <img src="/propuestas/sistema-lily/img/render-1-original.webp" alt="" loading="lazy" width="1400" height="792" />
           <img class="despues" src="/propuestas/sistema-lily/img/render-3-ajustado.webp" alt="El mismo render con los gabinetes bajos en azul marino; todo lo demás idéntico" loading="lazy" width="1400" height="792" />
+          <span class="ref-leyenda">Imagen de referencia · no a escala</span>
         </div>
         <span class="rotulo">3 · Nueva versión</span>
         <p>Cambiaron los gabinetes. Alacenas, cubierta, horno y luz quedan idénticos: cero píxeles distintos fuera de la zona.</p>
@@ -791,6 +869,7 @@
                 <div class="lienzo app-lienzo traza">
                   <img src="/propuestas/sistema-lily/img/render-1-original.webp" alt="" loading="lazy" width="1400" height="792" />
                   <img class="res" src="/propuestas/sistema-lily/img/render-4-ajustes.webp" alt="" loading="lazy" width="1400" height="792" aria-hidden="true" />
+                  <span class="ref-leyenda">Imagen de referencia · no a escala</span>
                   <svg class="marcas" viewBox="0 0 1200 678" preserveAspectRatio="none" aria-hidden="true">
                     <g class="z" data-z="0"><rect class="bosquejo" x="52" y="400" width="1144" height="240"/><g class="final"><path class="area" d="M66 414 H819 V603 H1020 V414 H1186 V628 H66 Z"/><path class="borde" d="M66 414 H819 V603 H1020 V414 H1186 V628 H66 Z"/></g></g>
                     <g class="z" data-z="1"><rect class="bosquejo" x="126" y="204" width="1016" height="50"/><g class="final"><path class="area" d="M140 218 H1125 V240 H140 Z"/><path class="borde" d="M140 218 H1125 V240 H140 Z"/></g></g>
@@ -845,7 +924,7 @@
           <div class="vista" data-etapa="aprobacion" role="tabpanel">
             <div class="app-cab"><div><span class="app-tit">Cliente · Particular</span><h4>Cocina depto. 205</h4></div><div class="chips-app"><span class="chip-etapa">Aprobación</span><span>Versión vigente <b>v4</b></span></div></div>
             <div class="dos-col">
-              <div><div class="mini-render"><img src="/propuestas/sistema-lily/img/render-3-mini.webp" alt="" loading="lazy" width="640" height="362" /><span>v4 · Vigente</span></div></div>
+              <div><div class="mini-render"><img src="/propuestas/sistema-lily/img/render-3-mini.webp" alt="" loading="lazy" width="640" height="362" /><span>v4 · Vigente</span><span class="ref-leyenda">Imagen de referencia · no a escala</span></div></div>
               <div>
                 <div class="cifra"><span class="app-tit">Cotización v4</span><strong>$186,400</strong><small>Enviada a la clienta · la abrió hace 1 h</small></div>
                 <span class="app-tit">Validación antes de enviar</span>
@@ -905,6 +984,84 @@
       </div>
     </div>
     <p class="tnota">Maqueta interactiva con datos de ejemplo: toca cada etapa del menú para ver su vista. La interfaz final se define en el levantamiento.</p>
+
+    <div class="pl-bloque" id="plano">
+      <div class="pl-intro">
+        <span class="rotulo">El plano como mapa</span>
+        <h3>Cada render sabe de qué parte del plano es.</h3>
+        <p>Un plano tiene varias secciones y cada sección puede tener varias vistas: de frente, de lado o mirando hacia el comedor, para ver los muebles que la vista frontal no muestra. En el expediente el plano funciona como mapa: cada vista de render queda ligada a su lugar en el plano y a la ficha de medidas de su sección.</p>
+      </div>
+
+      <div class="plano" data-plano>
+        <div class="pl-mapa">
+          <div class="pl-barra"><span class="app-tit">Plano · Depto. 302</span><span class="pl-escala">Planta · cotas en cm</span></div>
+          <svg viewBox="0 0 600 440" role="group" aria-label="Plano con secciones y vistas de render">
+            <g class="pl-zona" data-sec="A"><rect x="44" y="48" width="462" height="160" rx="4"/><text x="58" y="196">A · Cocina</text></g>
+            <g class="pl-zona" data-sec="B"><rect x="44" y="236" width="532" height="172" rx="4"/><text x="58" y="396">B · Comedor</text></g>
+            <path class="pl-muro" d="M30 40 H590 V420 H30 V275 M30 60 V40"/>
+            <rect class="pl-ventana" x="25" y="62" width="10" height="210"/>
+            <g class="pl-cota"><path d="M80 24 H470 M80 18 V30 M470 18 V30"/><text x="275" y="18">360</text></g>
+            <g class="pl-mueble">
+              <rect x="80" y="40" width="390" height="46"/>
+              <path class="pl-div" data-div="1" d="M140 40 V86"/><path class="pl-div" d="M205 40 V86"/><path class="pl-div" data-div="caj" d="M270 40 V86"/><path class="pl-div" d="M335 40 V86"/><path class="pl-div" d="M400 40 V86"/>
+              <rect class="pl-seg" data-seg="vec" x="205" y="40" width="65" height="46"/>
+              <rect class="pl-seg" data-seg="caj" x="270" y="40" width="65" height="46"/>
+              <rect class="pl-tarja" x="150" y="50" width="44" height="26" rx="3"/>
+              <g class="pl-parrilla"><circle cx="352" cy="55" r="6"/><circle cx="380" cy="55" r="6"/><circle cx="352" cy="72" r="6"/><circle cx="380" cy="72" r="6"/></g>
+            </g>
+            <g class="pl-mueble">
+              <rect x="180" y="394" width="260" height="26"/>
+              <rect x="220" y="292" width="180" height="56" rx="2"/>
+              <g class="pl-silla"><rect x="236" y="276" width="24" height="12"/><rect x="298" y="276" width="24" height="12"/><rect x="360" y="276" width="24" height="12"/><rect x="236" y="352" width="24" height="12"/><rect x="298" y="352" width="24" height="12"/><rect x="360" y="352" width="24" height="12"/></g>
+            </g>
+            <g class="pl-cam" data-v="1" role="button" tabindex="0" aria-label="Vista 1, cocina de frente"><path class="cono" d="M275 176 L205 94 L345 94 Z"/><circle cx="275" cy="176" r="13"/><text x="275" y="181">1</text></g>
+            <g class="pl-cam" data-v="2" role="button" tabindex="0" aria-label="Vista 2, cocina de lado"><path class="cono" d="M72 214 L118 92 L250 150 Z"/><circle cx="72" cy="214" r="13"/><text x="72" y="219">2</text></g>
+            <g class="pl-cam" data-v="3" role="button" tabindex="0" aria-label="Vista 3, comedor"><path class="cono" d="M310 222 L236 384 L384 384 Z"/><circle cx="310" cy="222" r="13"/><text x="310" y="227">3</text></g>
+          </svg>
+          <p class="pl-pista">Toca una cámara para ver su vista.</p>
+        </div>
+
+        <div class="pl-panel">
+          <div class="pl-cab">
+            <div><span class="app-tit">Sección</span><strong data-sec-nombre>A · Cocina</strong></div>
+            <div class="pl-tabs" role="tablist">
+              <button type="button" data-v="1" class="on">Vista 1 · Frente</button>
+              <button type="button" data-v="2">Vista 2 · Lado</button>
+              <button type="button" data-v="3">Vista 3 · Comedor</button>
+            </div>
+          </div>
+          <div class="pl-render">
+            <img data-img="1" class="on" src="/propuestas/sistema-lily/img/vista-frontal.webp" alt="Vista 1: cocina de frente" loading="lazy" width="1400" height="788" />
+            <img data-img="1b" src="/propuestas/sistema-lily/img/vista-frontal-90.webp" alt="Vista 1 actualizada: la cajonera más ancha" loading="lazy" width="1400" height="788" />
+            <img data-img="2" src="/propuestas/sistema-lily/img/vista-lateral.webp" alt="Vista 2: la misma cocina de lado" loading="lazy" width="1400" height="788" />
+            <img data-img="3" src="/propuestas/sistema-lily/img/vista-comedor.webp" alt="Vista 3: comedor frente a la cocina, con credenza" loading="lazy" width="1400" height="788" />
+            <span class="pl-estado" aria-live="polite"></span>
+            <span class="ref-leyenda">Imagen de referencia · no a escala</span>
+          </div>
+          <div class="pl-ficha on" data-ficha="A">
+            <div class="pl-fcab"><span class="app-tit">Ficha de medidas · sección A</span><span class="app-tit">an × al × fondo</span></div>
+            <div class="pl-fila"><span>Mueble bajo, largo total</span><span><b>360</b></span></div>
+            <div class="pl-fila" data-fila="vec"><span>Gabinete de puerta</span><span><b data-m="vec">60</b> × 72 × 56</span></div>
+            <div class="pl-fila" data-fila="caj"><span>Cajonera, 3 cajones</span><span><b data-m="caj">60</b> × 72 × 56</span></div>
+            <div class="pl-fila"><span>Columna de horno</span><span><b>60</b> × 72 × 56</span></div>
+            <div class="pl-fila"><span>Alacenas (6)</span><span>× <b>70</b> de alto</span></div>
+            <p class="pl-aviso" data-aviso>El gabinete de puerta se ajusta a 30 para conservar los 360 del mueble.</p>
+          </div>
+          <div class="pl-ficha" data-ficha="B">
+            <div class="pl-fcab"><span class="app-tit">Ficha de medidas · sección B</span><span class="app-tit">an × al × fondo</span></div>
+            <div class="pl-fila"><span>Credenza</span><span><b>240</b> × 75 × 45</span></div>
+            <div class="pl-fila"><span>Puertas de credenza</span><span>6 · laca verde salvia</span></div>
+            <div class="pl-fila"><span>Mesa y sillas</span><span>Mobiliario suelto · solo referencia</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pl-notas">
+        <div><h4>Secciones y vistas</h4><p>Sobre el plano se marcan las secciones (cocina, comedor, vestidor) y en cada una se colocan las cámaras. Cada cámara es una vista de render con sus propias versiones y ajustes.</p></div>
+        <div><h4>La medida vive en la ficha</h4><p>Cuando una medida cambia, se corrige en la ficha de la sección. El sistema marca la pieza y sus vecinas en todas las vistas donde aparece y actualiza los renders en proporción aproximada.</p></div>
+        <div><h4>Imagen de referencia</h4><p>Cada render lleva esa leyenda, también al enviarse a la clienta. Lo que se fabrica sale de la ficha, nunca del render. En nuestras pruebas, un cambio de 60 a 90 cm salió en 88 cm; las piezas de alrededor quedan menos exactas.</p></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1024,7 +1181,7 @@
         <span class="paso-n">1</span>
         <div>
           <h4 class="paso-t">Estudio de renders</h4>
-          <p>Renders desde planos existentes, edición por zona, catálogo digital de acabados y las reglas de fabricación que validan cada solicitud. Se monta con sus catálogos y se usa de inmediato con clientas en curso.</p>
+          <p>Renders desde planos existentes, mapa del plano por secciones y vistas con fichas de medidas, edición por zona, catálogo digital de acabados y las reglas de fabricación que validan cada solicitud. Se monta con sus catálogos y se usa de inmediato con clientas en curso.</p>
           <span class="rotulo">De cuatro a seis semanas</span>
         </div>
       </div>
@@ -1063,7 +1220,7 @@
       <div class="tfila">
         <span class="buril" aria-hidden="true"></span>
         <div class="tfase tcol" data-l="Concepto">Sistema completo<span class="fnota">Desarrollo</span></div>
-        <p class="tcol" data-l="Qué incluye">Levantamiento y definición; estudio de renders con edición por zona, catálogo de acabados y reglas de fabricación; CRM por etapas con expediente, versiones, tareas, recordatorios y tablero; cerebro indexado, asistente conversacional y módulo de obra y entregas. Capacitación del equipo.</p>
+        <p class="tcol" data-l="Qué incluye">Levantamiento y definición; estudio de renders con mapa del plano por secciones y vistas, fichas de medidas, edición por zona, catálogo de acabados y reglas de fabricación; CRM por etapas con expediente, versiones, tareas, recordatorios y tablero; cerebro indexado, asistente conversacional y módulo de obra y entregas. Capacitación del equipo.</p>
         <div class="tprecio tcol" data-l="Inversión">$40,000<span class="tper">MXN + IVA · único</span></div>
       </div>
       <div class="tfila total">
@@ -1380,6 +1537,69 @@
     });
   })();
 
+</script>
+
+<script>
+  /* El plano como mapa: cámaras ↔ vistas ↔ fichas, con demo de cambio de medida */
+  (function () {
+    var raiz = document.querySelector('[data-plano]'); if (!raiz) return;
+    var cams = raiz.querySelectorAll('.pl-cam'), tabs = raiz.querySelectorAll('.pl-tabs button'),
+        imgs = {}, zonas = raiz.querySelectorAll('.pl-zona'), fichas = raiz.querySelectorAll('.pl-ficha'),
+        nombre = raiz.querySelector('[data-sec-nombre]'), estado = raiz.querySelector('.pl-estado'),
+        filaCaj = raiz.querySelector('[data-fila="caj"]'), filaVec = raiz.querySelector('[data-fila="vec"]'),
+        mCaj = raiz.querySelector('[data-m="caj"]'), mVec = raiz.querySelector('[data-m="vec"]'), aviso = raiz.querySelector('[data-aviso]'),
+        segCaj = raiz.querySelector('[data-seg="caj"]'), segVec = raiz.querySelector('[data-seg="vec"]'), divCaj = raiz.querySelector('[data-div="caj"]');
+    raiz.querySelectorAll('.pl-render img').forEach(function (i) { imgs[i.dataset.img] = i; });
+    var SEC = { 1: 'A', 2: 'A', 3: 'B' }, NOM = { A: 'A · Cocina', B: 'B · Comedor' };
+    function mostrarImg(k) { Object.keys(imgs).forEach(function (x) { imgs[x].classList.toggle('on', x === k); }); }
+    function medida(caj) { // caj: false = original, true = 90 cm
+      var xd = caj ? 240 : 270;
+      segVec.setAttribute('width', xd - 205); segCaj.setAttribute('x', xd); segCaj.setAttribute('width', 335 - xd);
+      divCaj.setAttribute('d', 'M' + xd + ' 40 V86');
+    }
+    var cambiado = false;
+    function reset() { cambiado = false; mCaj.textContent = '60'; mVec.textContent = '60'; aviso.classList.remove('ve');
+      filaCaj.classList.remove('on'); filaVec.classList.remove('on'); segCaj.classList.remove('on'); segVec.classList.remove('on'); medida(false); estado.classList.remove('ve'); }
+    function ver(v) {
+      v = String(v); var sec = SEC[v];
+      cams.forEach(function (c) { c.classList.toggle('on', c.dataset.v === v); });
+      tabs.forEach(function (t) { var on = t.dataset.v === v; t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      zonas.forEach(function (z) { z.classList.toggle('on', z.dataset.sec === sec); });
+      fichas.forEach(function (f) { f.classList.toggle('on', f.dataset.ficha === sec); });
+      nombre.textContent = NOM[sec];
+      mostrarImg(v === '1' && cambiado ? '1b' : v);
+      estado.classList.remove('ve');
+    }
+    var demo = true, tok = 0;
+    function usuario(v) { demo = false; tok++; ver(v); }
+    cams.forEach(function (c) {
+      c.addEventListener('click', function () { usuario(c.dataset.v); });
+      c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); usuario(c.dataset.v); } });
+    });
+    tabs.forEach(function (t) { t.addEventListener('click', function () { usuario(t.dataset.v); }); });
+    ver('1');
+    var MO = document.documentElement.classList.contains('mo');
+    if (!MO || !('IntersectionObserver' in window)) return;
+    var visible = false, corriendo = false;
+    function espera(t, ms) { return new Promise(function (ok, no) { function l() { if (t !== tok || !demo) return no('alto'); if (visible) return ok(); setTimeout(l, 250); } setTimeout(l, ms); }); }
+    async function teclea(t, el, txt) { el.textContent = ''; el.classList.add('escribe'); for (var i = 0; i < txt.length; i++) { await espera(t, 260); el.textContent += txt[i]; } el.classList.remove('escribe'); }
+    async function ciclo(t) {
+      reset(); ver('1'); await espera(t, 2600);
+      ver('2'); await espera(t, 2600);
+      ver('3'); await espera(t, 2800);
+      ver('1'); await espera(t, 1200);
+      filaCaj.classList.add('on'); segCaj.classList.add('on'); await espera(t, 700);
+      await teclea(t, mCaj, '90'); await espera(t, 300);
+      medida(true); segVec.classList.add('on'); filaVec.classList.add('on'); mVec.textContent = '30'; aviso.classList.add('ve');
+      estado.innerHTML = 'Actualizando vista 1 y vista 2…'; estado.classList.add('ve'); await espera(t, 1800);
+      cambiado = true; mostrarImg('1b');
+      estado.innerHTML = '<b>Vista 1 actualizada</b> · proporción aproximada'; await espera(t, 4800);
+    }
+    new IntersectionObserver(function (es) {
+      visible = es[0].isIntersecting;
+      if (visible && demo && !corriendo) { corriendo = true; var t = ++tok; (async function () { try { while (true) await ciclo(t); } catch (e) {} corriendo = false; })(); }
+    }, { threshold: 0.25 }).observe(raiz);
+  })();
 </script>
 
 </body>
