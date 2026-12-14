@@ -318,6 +318,112 @@
   .necesita > div:hover::after, .etapas .etapa:hover::after, .esquemas > div:hover::after, .mapa-capa:hover::after, .pasos .paso:hover::after { opacity: 0.10; }
   .necesita .rotulo, .esquemas .rotulo, .etapa .n { transition: color 0.3s var(--ease); }
   .necesita > div:hover .rotulo, .esquemas > div:hover .rotulo, .etapas .etapa:hover .n { color: var(--hueso); }
+  /* ── Sugerencias, corrección manual y ficha del ajuste ── */
+  .marcas .previa { fill: rgba(255, 196, 0, 0.28); stroke: #FFC400; stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .marcas .quita { fill: rgba(224, 69, 43, 0.45); stroke: #E0452B; stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .marcas .trazo-brocha { stroke: rgba(255, 196, 0, 0.6); stroke-width: 26; stroke-linecap: round; }
+  .marcas .previa, .marcas .quita, .marcas .trazo-brocha, .sugerencias, .confirma, .ficha { display: none; }
+  .sugerencias { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 3; display: none; flex-wrap: wrap; align-items: center; gap: 6px; padding: 7px 8px; background: rgba(10, 10, 10, 0.86); color: #F1EADC; font-size: 0.6875rem; }
+  .s-tit { font-size: 0.625rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; margin-right: 4px; }
+  .s-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .s-chips span { padding: 4px 8px; border: 1px solid rgba(241, 234, 220, 0.35); transition: background 0.2s, color 0.2s, border-color 0.2s; }
+  .s-chips span.on { background: #FFC400; border-color: #FFC400; color: #0A0A0A; font-weight: 600; }
+  .confirma { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 3; gap: 4px; padding: 4px; background: rgba(10, 10, 10, 0.88); font-size: 0.6875rem; white-space: nowrap; }
+  .confirma span { padding: 5px 9px; color: #F1EADC; }
+  .confirma .si { background: #FFC400; color: #0A0A0A; font-weight: 700; transition: transform 0.15s; }
+  .confirma .si.press { transform: scale(0.92); }
+  .render-col { position: relative; }
+  .ficha { position: absolute; right: 10px; top: 52px; z-index: 4; width: min(260px, calc(100% - 20px)); padding: 12px; background: #FFFFFF; border: 1px solid var(--a-ln); box-shadow: 0 18px 40px -16px rgba(30, 24, 14, 0.45); color: var(--a-tx); font-size: 0.75rem; }
+  .f-cab { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-weight: 600; }
+  .f-cab b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #FFC400; font-size: 0.6875rem; }
+  .f-campo { position: relative; margin-bottom: 8px; }
+  .f-campo small { display: block; margin-bottom: 3px; color: var(--a-mu); font-size: 0.625rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .campo { display: block; min-height: 28px; padding: 6px 8px; border: 1px solid var(--a-ln); background: var(--a-bg2); transition: border-color 0.2s; }
+  .campo.foco { border-color: var(--a-tx); background: #fff; }
+  .campo.escribe::after { content: ''; display: inline-block; width: 1px; height: 12px; margin-left: 1px; background: var(--a-tx); vertical-align: -2px; animation: parpadea 0.8s steps(1) infinite; }
+  @keyframes parpadea { 50% { opacity: 0; } }
+  .f-sel .campo::before { content: '▾'; float: right; color: var(--a-mu); }
+  .opciones { position: absolute; left: 0; right: 0; top: 100%; z-index: 2; display: none; background: #fff; border: 1px solid var(--a-tx); }
+  .opciones.ve { display: block; }
+  .opciones span { display: block; padding: 6px 8px; }
+  .opciones span.on { background: #FFF1C2; }
+  .f-btn { display: inline-block; margin-top: 4px; padding: 7px 12px; background: var(--a-tx); color: #fff; font-weight: 600; transition: transform 0.15s; }
+  .f-btn.press { transform: scale(0.94); }
+  .js-traza .marcas .previa, .js-traza .marcas .quita, .js-traza .marcas .trazo-brocha { display: inline; opacity: 0; transition: opacity 0.3s; }
+  .js-traza .marcas .previa.ve, .js-traza .marcas .quita.ve, .js-traza .marcas .trazo-brocha.ve { opacity: 1; }
+  .js-traza .sugerencias, .js-traza .confirma { display: flex; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+  .js-traza .sugerencias.ve, .js-traza .confirma.ve { opacity: 1; }
+  .js-traza .ficha { display: block; opacity: 0; transform: translateY(8px) scale(0.98); transition: opacity 0.3s var(--ease), transform 0.3s var(--ease); pointer-events: none; }
+  .js-traza .ficha.ve { opacity: 1; transform: none; }
+  .herr { transition: border-color 0.2s, color 0.2s, background 0.2s; }
+  .herr.press { background: #ECE6D9; }
+
+  /* ── Asistente en Telegram ── */
+  .asis { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; margin-top: clamp(10px, 2vw, 20px); }
+  .tel { border: 1px solid var(--linea-2); border-radius: 26px; padding: 10px; background: var(--tinta-2); }
+  .tel-cab { display: flex; align-items: center; gap: 10px; padding: 10px 12px 12px; border-bottom: 1px solid var(--linea); }
+  .tel-av { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--hueso); color: var(--tinta); font-weight: var(--negra); font-size: 0.75rem; }
+  .tel-cab strong { display: block; color: var(--hueso); font-size: 0.9375rem; }
+  .tel-cab small { color: var(--hueso-3); font-size: 0.75rem; }
+  .tel-chat { display: flex; flex-direction: column; gap: 8px; padding: 14px 6px 8px; }
+  .msg { position: relative; max-width: 86%; padding: 9px 11px; font-size: 0.8125rem; line-height: 1.45; border-radius: 12px; }
+  .msg.yo { align-self: flex-end; background: var(--hueso); color: var(--tinta); border-bottom-right-radius: 3px; }
+  .msg.bot { align-self: flex-start; background: var(--tinta-3, #2A2824); color: var(--hueso); border: 1px solid var(--linea); border-bottom-left-radius: 3px; padding-left: 30px; }
+  .msg.bot strong { color: var(--hueso); }
+  .msg .ref { position: absolute; left: 8px; top: 9px; display: grid; place-items: center; width: 16px; height: 16px; background: #FFC400; color: #0A0A0A; font-size: 0.625rem; border-radius: 50%; }
+  .reenv { display: block; margin-bottom: 4px; font-size: 0.6875rem; font-style: italic; opacity: 0.65; }
+  .audio { display: flex; align-items: center; gap: 8px; font-size: 0.75rem; }
+  .audio i { width: 0; height: 0; border-left: 9px solid currentColor; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+  .audio em { flex: 1; height: 14px; min-width: 110px; background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 5px); -webkit-mask: linear-gradient(0deg, transparent 20%, #000 20% 80%, transparent 80%); opacity: 0.6; }
+  .foto { display: block; margin-bottom: 6px; padding: 18px 0; text-align: center; background: repeating-linear-gradient(135deg, rgba(0,0,0,0.08) 0 6px, transparent 6px 12px); font-size: 0.6875rem; opacity: 0.8; }
+  .tel-btns { display: flex; gap: 6px; margin-top: 8px; }
+  .tel-btns span { flex: 1; padding: 6px 8px; text-align: center; border: 1px solid var(--linea-2); color: var(--hueso); font-size: 0.75rem; font-weight: var(--fuerte); }
+  .bitacora ol { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--linea); }
+  .bitacora li { display: flex; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--linea); }
+  .bitacora li > b { flex: 0 0 auto; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #FFC400; color: #0A0A0A; font-size: 0.75rem; }
+  .bitacora strong { display: block; margin: 6px 0 4px; color: var(--hueso); font-weight: var(--fuerte); }
+  .bitacora p { margin: 0; color: var(--hueso-2); font-size: 0.875rem; line-height: 1.55; }
+  .tipo { display: inline-block; padding: 3px 7px; font-size: 0.625rem; font-weight: var(--fuerte); letter-spacing: 0.14em; text-transform: uppercase; }
+  .t-con { border: 1px solid var(--linea-2); color: var(--hueso-2); }
+  .t-reg { background: var(--hueso-3); color: var(--tinta); }
+  .t-act { background: var(--hueso); color: var(--tinta); }
+  .niveles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--linea); }
+  .niveles > div { padding: clamp(20px, 2.4vw, 28px) clamp(14px, 1.8vw, 22px) clamp(20px, 2.4vw, 28px) 0; border-bottom: 1px solid var(--linea); }
+  .niveles > div + div { padding-left: clamp(14px, 1.8vw, 22px); border-left: 1px solid var(--linea); }
+  .niveles .rotulo { display: block; margin-bottom: 12px; }
+  .niveles h3 { margin-bottom: 8px; font-size: clamp(1.125rem, 1.6vw, 1.375rem); }
+  .niveles p { color: var(--hueso-2); font-size: 0.875rem; line-height: 1.6; margin: 0; }
+  .compara { margin-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--linea); }
+  .compara > div { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.1fr) minmax(0, 1.1fr); gap: clamp(14px, 3vw, 40px); padding: 14px 0; border-bottom: 1px solid var(--linea); font-size: 0.9375rem; line-height: 1.5; color: var(--hueso-3); }
+  .compara > div > span:nth-child(1) { color: var(--hueso-2); font-weight: var(--fuerte); }
+  .compara > div > span:nth-child(2) { color: var(--hueso); }
+  .compara .c-cab { font-size: 0.6875rem; font-weight: var(--fuerte); letter-spacing: 0.2em; text-transform: uppercase; color: var(--hueso-3); }
+  .compara .c-cab span:nth-child(2) { color: var(--hueso); }
+  @media (max-width: 900px) {
+    .asis { grid-template-columns: 1fr; }
+    .tel { max-width: 380px; }
+    .niveles { grid-template-columns: 1fr 1fr; }
+    .niveles > div:nth-child(3) { padding-left: 0; border-left: none; }
+  }
+  @media (max-width: 600px) {
+    .niveles { grid-template-columns: 1fr; }
+    .niveles > div + div { padding-left: 0; border-left: none; }
+    .compara > div { grid-template-columns: 1fr 1fr; }
+    .compara > div > span:nth-child(1) { grid-column: 1 / -1; }
+    .compara .c-cab span:nth-child(1) { display: none; }
+  }
+  .mo .asis[data-anima] .msg, .mo .asis[data-anima] .bitacora li { opacity: 0; transform: translateY(10px); transition: opacity 0.5s var(--ease), transform 0.5s var(--ease); transition-delay: calc(var(--d) * 0.9s + 0.3s); }
+  .mo .asis[data-anima] .bitacora li { transform: translateX(14px); transition-delay: calc(var(--d) * 0.9s + 0.7s); }
+  .mo .asis[data-anima].visto .msg, .mo .asis[data-anima].visto .bitacora li { opacity: 1; transform: none; }
+  @media (max-width: 900px) { .mo .asis[data-anima] .msg { transition-delay: calc(var(--d) * 0.5s + 0.2s); } .mo .asis[data-anima] .bitacora li { transition-delay: calc(var(--d) * 0.12s + 0.2s); } }
+  .mo .asis[data-anima].visto .pulsa { animation: pulsa 0.5s ease 5.4s 1 both; }
+  @keyframes pulsa { 0% { background: transparent; } 40% { background: var(--hueso); color: var(--tinta); transform: scale(0.94); } 100% { background: var(--hueso); color: var(--tinta); } }
+  .niveles > div { position: relative; overflow: hidden; --foco-estado: -30% 55%; --salto-estado: 0.5deg; }
+  .niveles > div > * { position: relative; }
+  .niveles > div::after { content: ''; position: absolute; inset: 0; pointer-events: none; background-image: repeating-conic-gradient(from 0deg at var(--foco-estado), var(--hueso) 0deg 0.03deg, transparent 0.03deg var(--salto-estado)); -webkit-mask-image: linear-gradient(90deg, #000 0, #000 18%, rgba(0,0,0,0.25) 45%); mask-image: linear-gradient(90deg, #000 0, #000 18%, rgba(0,0,0,0.25) 45%); opacity: 0; transition: opacity 0.45s var(--ease); }
+  .niveles > div:hover::after { opacity: 0.10; }
+  .niveles .rotulo { transition: color 0.3s var(--ease); }
+  .niveles > div:hover .rotulo { color: var(--hueso); }
 </style>
 <script>
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('mo');
@@ -451,7 +557,7 @@
     <div class="mapa" data-anima>
       <div class="mapa-capa mapa-capa--ia">
         <div class="capa-tit"><svg class="ico ico-capa" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 5h16v11H10l-5 4v-4H4z"/><circle class="punto" cx="8.5" cy="10.5" r="1"/><circle class="punto" cx="12" cy="10.5" r="1"/><circle class="punto" cx="15.5" cy="10.5" r="1"/></svg><div><span class="rotulo">Capa de IA <span class="fase f3">Fase 3</span></span><h3>Asistente</h3></div></div>
-        <p>Se le pregunta o se le pide desde el teléfono: qué acabado aprobó una clienta, qué cotizaciones faltan, que arme el reporte del martes.</p>
+        <p>Vive en Telegram y en el chat del sistema: se le pregunta qué acabado aprobó una clienta, se le reenvía un audio para registrar un ajuste o se le pide que arme el reporte del martes.</p>
       </div>
       <div class="mapa-enlace"><span class="flecha" aria-hidden="true"><svg viewBox="0 0 16 52"><line x1="8" y1="1" x2="8" y2="49"/><path d="M2.5 43 L8 49.5 L13.5 43"/></svg><i></i><i></i></span>Consulta y acciona sobre el flujo</div>
       <div class="flujo-env">
@@ -497,12 +603,13 @@
         <div class="lienzo traza" data-traza="zona">
           <img src="/propuestas/sistema-lily/img/render-1-original.webp" alt="" loading="lazy" width="1400" height="792" />
           <svg class="marcas" viewBox="0 0 1200 678" preserveAspectRatio="none" aria-hidden="true"><rect class="bosquejo" x="58" y="402" width="1136" height="234"/><g class="final"><path class="area" d="M66 414 H819 V603 H1020 V414 H1186 V628 H66 Z"/><path class="borde" d="M66 414 H819 V603 H1020 V414 H1186 V628 H66 Z"/></g></svg>
-          <span class="ajusta">Ajustada al contorno de la pieza</span>
+          <span class="ajusta">Contorno sugerido por la IA</span>
+          <span class="confirma"><span class="si">✓ Confirmar</span><span>Ajustar</span></span>
           <span class="etiqueta" style="left:5.5%;top:54%"><b>1</b>Azul marino mate</span>
           <span class="cursor" aria-hidden="true"><svg class="c-flecha" viewBox="0 0 24 24"><path d="M4 2 L4 19 L8.5 14.8 L11.6 21.5 L14.4 20.2 L11.3 13.6 L17.5 13.6 Z"/></svg><svg class="c-cruz" viewBox="0 0 24 24"><path d="M12 1 V9 M12 15 V23 M1 12 H9 M15 12 H23"/><circle cx="12" cy="12" r="1.6"/></svg></span>
         </div>
         <span class="rotulo">2 · Se marca la zona y qué cambia</span>
-        <p>Se traza un recuadro aproximado y el sistema lo ajusta al contorno real de la pieza: aquí deja fuera el horno. Después se elige el acabado del catálogo.</p>
+        <p>Se traza un recuadro aproximado y la IA propone el contorno de la pieza; la persona lo confirma o lo corrige. Aquí deja fuera el horno. Después se elige el acabado del catálogo.</p>
       </div>
       <div>
         <div class="lienzo barrido">
@@ -536,7 +643,7 @@
     <div class="cabeza">
       <span class="pleca"></span>
       <h2>Así se ve un expediente.</h2>
-      <p>Cada cliente tiene una pantalla con todo su proyecto: la etapa, el render vigente, los ajustes que pidió, la conversación, las tareas y la cotización. Para pedir un ajuste se toca “Nuevo ajuste” y se marca la pieza sobre el render: con un recuadro, con un clic o con brocha. El sistema ajusta la zona al contorno real de la pieza, así que no tiene que ser un rectángulo. Cada zona queda numerada con lo que cambia.</p>
+      <p>Cada cliente tiene una pantalla con todo su proyecto: la etapa, el render vigente, los ajustes que pidió, la conversación, las tareas y la cotización. Para pedir un ajuste se toca “Nuevo ajuste” y se marca la pieza sobre el render. La IA sugiere contornos; si ninguno es exacto, se parte del más cercano y se corrige a mano: “Quitar área” con un clic sobre lo que sobra y “Brocha” para pintar lo que falta. Al confirmar la zona se escribe qué cambia y se elige el acabado del catálogo.</p>
     </div>
     <div class="app" aria-label="Maqueta interactiva del expediente de un cliente">
       <div class="app-barra"><i></i><i></i><i></i><span>Sistema de proyectos · Expedientes</span></div>
@@ -579,8 +686,9 @@
               <div class="render-col">
                 <div class="herram">
                   <span class="btn-nuevo">+ Nuevo ajuste</span>
-                  <span class="herr on" data-h="recuadro"><svg viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="9" stroke-dasharray="2 1.5"/></svg>Recuadro</span>
+                  <span class="herr" data-h="recuadro"><svg viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="9" stroke-dasharray="2 1.5"/></svg>Recuadro</span>
                   <span class="herr" data-h="clic"><svg viewBox="0 0 16 16"><path d="M5 2 V11 L7.4 9 L9 12.6 L10.4 12 L8.8 8.4 L12 8.4 Z"/></svg>Clic en pieza</span>
+                  <span class="herr" data-h="quitar"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M5 8 H11"/></svg>Quitar área</span>
                   <span class="herr" data-h="brocha"><svg viewBox="0 0 16 16"><path d="M3 13 C3 11 4 10 5.5 10 L12.5 3 L13.5 4 L6.5 11 C6.5 12.5 5 13.5 3 13 Z"/></svg>Brocha</span>
                 </div>
                 <div class="lienzo app-lienzo traza">
@@ -589,11 +697,23 @@
                     <g class="z" data-z="0"><rect class="bosquejo" x="52" y="400" width="1144" height="240"/><g class="final"><path class="area" d="M66 414 H819 V603 H1020 V414 H1186 V628 H66 Z"/><path class="borde" d="M66 414 H819 V603 H1020 V414 H1186 V628 H66 Z"/></g></g>
                     <g class="z" data-z="1"><rect class="bosquejo" x="126" y="204" width="1016" height="50"/><g class="final"><path class="area" d="M140 218 H1125 V240 H140 Z"/><path class="borde" d="M140 218 H1125 V240 H140 Z"/></g></g>
                     <g class="z" data-z="2"><rect class="bosquejo" x="54" y="370" width="1144" height="56"/><g class="final"><path class="area" d="M66 384 H1188 V414 H66 Z"/><path class="borde" d="M66 384 H1188 V414 H66 Z"/></g></g>
+                    <path class="previa" d=""/>
+                    <path class="quita" d="M819 414 H1020 V603 H819 Z"/>
+                    <line class="trazo-brocha" x1="72" y1="616" x2="72" y2="616"/>
                   </svg>
-                  <span class="pista-traza">Traza sobre la pieza · el sistema la ajusta a su contorno</span>
+                  <span class="pista-traza"></span>
+                  <div class="sugerencias"><span class="s-tit">Contornos sugeridos</span><div class="s-chips"></div></div>
+                  <span class="confirma"><span class="si">✓ Confirmar zona</span><span>Ajustar</span></span>
                   <span class="pin" data-z="0" style="left:27%;top:76%">1</span>
                   <span class="pin" data-z="1" style="left:50%;top:33%">2</span>
                   <span class="pin" data-z="2" style="left:66%;top:59%">3</span>
+                </div>
+                <div class="ficha" aria-hidden="true">
+                  <div class="f-cab"><b>1</b>Nuevo ajuste</div>
+                  <div class="f-campo"><small>Pieza</small><span class="campo" data-c="pieza"></span></div>
+                  <div class="f-campo"><small>Qué cambia</small><span class="campo" data-c="cambio"></span></div>
+                  <div class="f-campo f-sel"><small>Acabado del catálogo</small><span class="campo" data-c="acabado"></span><div class="opciones"></div></div>
+                  <span class="f-btn">Agregar ajuste</span>
                 </div>
               </div>
               <div class="ajustes">
@@ -601,8 +721,8 @@
                 <p class="vacio">Sin ajustes todavía.</p>
                 <ol>
                   <li data-z="0"><b>1</b><div><strong>Gabinetes bajos</strong><span>Color → azul marino mate</span><small>Catálogo · Laca mate, azul</small></div></li>
-                  <li data-z="1"><b>2</b><div><strong>Jaladeras de alacenas</strong><span>Acabado → latón cepillado</span><small>Catálogo · Herrajes</small></div></li>
-                  <li data-z="2"><b>3</b><div><strong>Cubierta</strong><span>Material → cuarzo gris claro</span><small>Catálogo · Cubiertas</small></div></li>
+                  <li data-z="1"><b>2</b><div><strong>Jaladeras de alacenas</strong><span>Acabado → latón cepillado</span><small>Catálogo · Herrajes, latón</small></div></li>
+                  <li data-z="2"><b>3</b><div><strong>Cubierta</strong><span>Material → cuarzo gris claro</span><small>Catálogo · Cubiertas, cuarzo</small></div></li>
                 </ol>
                 <span class="boton-app">Aplicar <i>3</i> ajuste<u>s</u> →</span>
               </div>
@@ -688,8 +808,61 @@
   </div>
 </section>
 
+<!-- ══════════ EL ASISTENTE, EN TELEGRAM ══════════ -->
+<section class="seccion" id="asistente">
+  <div class="wrap">
+    <div class="cabeza">
+      <span class="pleca"></span>
+      <h2>El asistente, en Telegram.</h2>
+      <p>Es una herramienta interna para el equipo: vendedores, taller e instaladores. No habla con las clientas; esa conversación sigue con su vendedor. Vive en Telegram y en el chat del propio sistema. Todo lo que sabe lo lee del expediente y todo lo que hace queda escrito ahí, con el nombre de quien lo pidió.</p>
+    </div>
+
+    <div class="asis" data-anima aria-label="Ejemplo de conversación con el asistente y lo que queda registrado en el sistema">
+      <div class="tel" aria-hidden="true">
+        <div class="tel-cab"><span class="tel-av">IA</span><div><strong>Asistente</strong><small>Sistema de proyectos · bot</small></div></div>
+        <div class="tel-chat">
+          <div class="msg yo" style="--d:0"><span class="reenv">Reenviado desde WhatsApp</span><span class="audio"><i></i><em></em>0:14</span></div>
+          <div class="msg bot" style="--d:1"><b class="ref">1</b>Registré en <strong>Cocina depto. 302</strong>: gabinetes bajos en azul marino mate (Laca mate, azul). Falta marcar la zona.<span class="tel-btns"><span>Abrir expediente</span></span></div>
+          <div class="msg yo" style="--d:2">¿Qué cotizaciones faltan por enviar?</div>
+          <div class="msg bot" style="--d:3"><b class="ref">2</b>Dos: Cocina 302 (v3), vence hoy, y Closet Valle Real.</div>
+          <div class="msg bot" style="--d:4"><b class="ref">3</b>La versión v4 de Cocina 302 está lista. ¿Se la envío a la clienta?<span class="tel-btns"><span class="pulsa">Enviar</span><span>Todavía no</span></span></div>
+          <div class="msg yo" style="--d:5"><span class="foto">Foto</span>Terminé cocina depto. 905</div>
+          <div class="msg bot" style="--d:6"><b class="ref">4</b>Lo agregué al reporte del martes de Torre Lumen.</div>
+        </div>
+      </div>
+      <div class="bitacora">
+        <span class="rotulo">Lo que queda en el sistema</span>
+        <ol>
+          <li style="--d:1"><b>1</b><div><span class="tipo t-reg">Registra</span><strong>Ajuste solicitado · Cocina depto. 302</strong><p>Desde el audio de la clienta. Queda pendiente de marcar la zona en el render.</p></div></li>
+          <li style="--d:3"><b>2</b><div><span class="tipo t-con">Consulta</span><strong>Sin cambios</strong><p>Lee las etapas y las tareas; no modifica nada.</p></div></li>
+          <li style="--d:5"><b>3</b><div><span class="tipo t-act">Actúa con confirmación</span><strong>v4 enviada a la clienta</strong><p>Solo después de que el vendedor tocó “Enviar”. Queda quién autorizó y cuándo.</p></div></li>
+          <li style="--d:7"><b>4</b><div><span class="tipo t-reg">Registra</span><strong>Avance de obra · Torre Lumen</strong><p>La foto entra al reporte semanal y a la estimación del martes.</p></div></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="niveles">
+      <div><span class="rotulo">Consulta</span><h3>Pregunta lo que sea del registro</h3><p>Qué acabado aprobó una clienta, qué cotizaciones faltan, en qué etapa va un proyecto. No cambia nada.</p></div>
+      <div><span class="rotulo">Registra</span><h3>Anota sin que nadie capture</h3><p>Notas, tareas, recordatorios, solicitudes de ajuste desde un audio, avances de obra. Directo, y queda en el historial.</p></div>
+      <div><span class="rotulo">Actúa con tu confirmación</span><h3>Prepara y pregunta antes</h3><p>Enviar una cotización o una versión, mandar la estimación a la constructora, mover de etapa. Siempre con botón de confirmar.</p></div>
+      <div><span class="rotulo">No hace</span><h3>Lo que pide ojo humano</h3><p>Marcar zonas en el render, aprobar por la clienta, cambiar precios o el catálogo, borrar información.</p></div>
+    </div>
+
+    <div class="compara">
+      <div class="c-cab"><span>Por qué Telegram y no WhatsApp</span><span>Telegram</span><span>WhatsApp Business</span></div>
+      <div><span>Para quién es</span><span>El equipo interno, que es justo el uso del asistente</span><span>Pensado para hablar con clientes</span></div>
+      <div><span>Alta</span><span>El bot se crea gratis en minutos</span><span>Número dedicado y verificación de la empresa ante Meta</span></div>
+      <div><span>Costo de uso</span><span>Sin costo por mensaje</span><span>Cobro por conversación</span></div>
+      <div><span>Avisos del asistente</span><span>Escribe primero cuando hace falta: recordatorios, versiones listas</span><span>Fuera de 24 horas, solo con plantillas aprobadas</span></div>
+      <div><span>Audios, fotos y botones</span><span>Sí</span><span>Sí</span></div>
+      <div><span>Lo que manda la clienta</span><span>Se reenvía de WhatsApp a Telegram en dos toques</span><span>—</span></div>
+    </div>
+    <p class="tnota">El asistente no depende del canal: la lógica vive en el sistema. Si el equipo prefiere WhatsApp más adelante, se conecta sin rehacer nada, y el chat del sistema funciona igual desde el celular.</p>
+  </div>
+</section>
+
 <!-- ══════════ FASES ══════════ -->
-<section class="seccion" id="fases">
+<section class="seccion seccion--regla" id="fases">
   <div class="wrap">
     <div class="cabeza">
       <span class="pleca"></span>
@@ -725,7 +898,7 @@
         <span class="paso-n">3</span>
         <div>
           <h4 class="paso-t">Cerebro, asistente y obra</h4>
-          <p>Indexación de todo el registro, asistente conversacional que consulta, edita y acciona, asistente administrativo y módulo de obra con la estimación semanal.</p>
+          <p>Indexación de todo el registro, asistente en Telegram y en el chat del sistema que consulta, registra y actúa con confirmación, asistente administrativo y módulo de obra con la estimación semanal.</p>
           <span class="rotulo">De seis a ocho semanas, al cerrar la Fase 2</span>
         </div>
       </div>
@@ -807,7 +980,7 @@
       </div>
       <div class="pie-col">
         <span class="rotulo">Propuesta</span>
-        <ul><li><a href="#contexto">Contexto</a></li><li><a href="#modulos">Cómo funciona</a></li><li><a href="#expediente">Expediente</a></li><li><a href="#fases">Fases</a></li><li><a href="#inversion">Inversión</a></li></ul>
+        <ul><li><a href="#contexto">Contexto</a></li><li><a href="#modulos">Cómo funciona</a></li><li><a href="#expediente">Expediente</a></li><li><a href="#asistente">Asistente</a></li><li><a href="#fases">Fases</a></li><li><a href="#inversion">Inversión</a></li></ul>
       </div>
       <div class="pie-col">
         <span class="rotulo">Contacto</span>
@@ -840,6 +1013,7 @@
   (function () {
     var MO = document.documentElement.classList.contains('mo');
     var VW = 1200, VH = 678;
+    var animApp = null;
 
     /* Etapas de la maqueta */
     var app = document.querySelector('.app');
@@ -854,7 +1028,7 @@
       t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(t.dataset.etapa); } });
     });
 
-    if (!MO) { var animApp = null; return; }
+    if (!MO) return;
 
     function Anim(raiz, ciclo, puede) {
       var A = this; A.tok = 0; A.on = false; A.visible = false;
@@ -863,7 +1037,7 @@
         if (debe && !A.on) { A.on = true; var t = ++A.tok; (async function () { try { while (true) { await ciclo(A, t); } } catch (e) {} })(); }
         else if (!debe && A.on) { A.on = false; A.tok++; }
       };
-      new IntersectionObserver(function (es) { A.visible = es[0].isIntersecting; A.refrescar(); }, { threshold: 0.35 }).observe(raiz);
+      new IntersectionObserver(function (es) { A.visible = es[0].isIntersecting; A.refrescar(); }, { threshold: 0.3 }).observe(raiz);
     }
     function espera(A, t, ms) { return new Promise(function (ok, no) { setTimeout(function () { (A.on && A.tok === t) ? ok() : no('alto'); }, ms); }); }
     function rel(el, cont) { var r = el.getBoundingClientRect(), c = cont.getBoundingClientRect(); return { x: r.left - c.left + r.width / 2, y: r.top - c.top + r.height / 2 }; }
@@ -871,82 +1045,165 @@
     function mover(A, t, cur, p, ms) { cur.style.transition = 'transform ' + ms + 'ms cubic-bezier(.45,0,.2,1), opacity .3s'; cur.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)'; return espera(A, t, ms + 40); }
     function saltar(cur, p) { cur.style.transition = 'opacity .3s'; cur.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)'; }
     async function clic(A, t, cur, el) { cur.classList.add('press'); if (el) el.classList.add('press'); await espera(A, t, 170); cur.classList.remove('press'); if (el) el.classList.remove('press'); }
-    function trazar(A, t, rect, lienzo, cont, cur, x0, y0, x1, y1, ms) {
+    function animar(A, t, ms, fn) {
       return new Promise(function (ok, no) {
-        var t0 = performance.now(); cur.style.transition = 'opacity .3s';
+        var t0 = performance.now();
         function paso(now) {
           if (!(A.on && A.tok === t)) return no('alto');
           var k = Math.min(1, (now - t0) / ms), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-          var x = x0 + (x1 - x0) * e, y = y0 + (y1 - y0) * e;
-          rect.setAttribute('width', Math.max(1, x - x0)); rect.setAttribute('height', Math.max(1, y - y0));
-          var p = pt(lienzo, cont, x, y); cur.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)';
+          fn(e);
           if (k < 1) requestAnimationFrame(paso); else ok();
         }
         requestAnimationFrame(paso);
       });
     }
+    function trazar(A, t, rect, lienzo, cont, cur, x0, y0, x1, y1, ms) {
+      cur.style.transition = 'opacity .3s';
+      return animar(A, t, ms, function (e) {
+        var x = x0 + (x1 - x0) * e, y = y0 + (y1 - y0) * e;
+        rect.setAttribute('width', Math.max(1, x - x0)); rect.setAttribute('height', Math.max(1, y - y0));
+        var p = pt(lienzo, cont, x, y); cur.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)';
+      });
+    }
+    async function teclear(A, t, el, txt) {
+      el.textContent = ''; el.classList.add('escribe');
+      for (var i = 0; i < txt.length; i++) { el.textContent += txt[i]; await espera(A, t, 42); }
+      el.classList.remove('escribe');
+    }
     function caja(rect) { return ['x', 'y', 'width', 'height'].map(function (k) { return +rect.getAttribute(k); }); }
+    function ve(els, on) { els.forEach(function (e) { e.classList.toggle('ve', on); }); }
 
-    /* 1 · Panel 2 del motor de renders */
+    /* 1 · Paso 2 del motor de renders */
     var lz = document.querySelector('[data-traza="zona"]');
     if (lz) {
       lz.classList.add('js-traza');
-      var bq = lz.querySelector('.bosquejo'), bx = caja(bq), fin = lz.querySelector('.final'), aj = lz.querySelector('.ajusta'), et = lz.querySelector('.etiqueta'), cz = lz.querySelector('.cursor');
-      cz.dataset.modo = 'cruz';
+      var bq = lz.querySelector('.bosquejo'), bx = caja(bq), fin = lz.querySelector('.final'), aj = lz.querySelector('.ajusta'),
+          et = lz.querySelector('.etiqueta'), cz = lz.querySelector('.cursor'), cf = lz.querySelector('.confirma'), cfSi = cf.querySelector('.si');
       new Anim(lz, async function (A, t) {
-        [bq, fin, aj, et, cz].forEach(function (e) { e.classList.remove('ve'); });
-        saltar(cz, pt(lz, lz, 620, 200)); await espera(A, t, 500);
+        ve([bq, fin, aj, et, cz, cf], false);
+        cz.dataset.modo = 'cruz'; saltar(cz, pt(lz, lz, 620, 200)); await espera(A, t, 500);
         cz.classList.add('ve'); await mover(A, t, cz, pt(lz, lz, bx[0], bx[1]), 800); await clic(A, t, cz);
         bq.setAttribute('width', 1); bq.setAttribute('height', 1); bq.classList.add('ve');
         await trazar(A, t, bq, lz, lz, cz, bx[0], bx[1], bx[0] + bx[2], bx[1] + bx[3], 1300);
-        await espera(A, t, 350); cz.classList.remove('ve');
-        bq.classList.remove('ve'); fin.classList.add('ve'); aj.classList.add('ve');
-        await espera(A, t, 1600); aj.classList.remove('ve'); et.classList.add('ve');
-        await espera(A, t, 3800); fin.classList.remove('ve'); et.classList.remove('ve'); await espera(A, t, 600);
+        await espera(A, t, 300); bq.classList.remove('ve'); fin.classList.add('ve'); aj.classList.add('ve');
+        await espera(A, t, 900); cf.classList.add('ve'); cz.dataset.modo = 'flecha';
+        await mover(A, t, cz, rel(cfSi, lz), 700); await clic(A, t, cz, cfSi);
+        cf.classList.remove('ve'); aj.classList.remove('ve'); cz.classList.remove('ve');
+        await espera(A, t, 300); et.classList.add('ve');
+        await espera(A, t, 3800); ve([fin, et], false); await espera(A, t, 600);
       });
     }
 
     /* 2 · Maqueta del expediente */
     var dis = app.querySelector('.vista[data-etapa="diseno"]');
-    var lienzo = dis.querySelector('.app-lienzo');
     dis.classList.add('js-traza');
-    var cur = dis.querySelector(':scope > .cursor'), nuevo = dis.querySelector('.btn-nuevo'), recu = dis.querySelector('.herr[data-h="recuadro"]'),
-        pista = dis.querySelector('.pista-traza'), aplicar = dis.querySelector('.boton-app'), num = aplicar.querySelector('i'), plural = aplicar.querySelector('u'), vacio = dis.querySelector('.vacio');
+    var q = function (s) { return dis.querySelector(s); };
+    var lienzo = q('.app-lienzo'), cur = dis.querySelector(':scope > .cursor'), nuevo = q('.btn-nuevo'),
+        herr = { recuadro: q('.herr[data-h="recuadro"]'), quitar: q('.herr[data-h="quitar"]'), brocha: q('.herr[data-h="brocha"]') },
+        pista = q('.pista-traza'), sug = q('.sugerencias'), chips = q('.s-chips'), conf = q('.confirma'), confSi = conf.querySelector('.si'),
+        previa = q('.previa'), quita = q('.quita'), brocha = q('.trazo-brocha'),
+        ficha = q('.ficha'), fNum = ficha.querySelector('.f-cab b'), campos = {}, opciones = ficha.querySelector('.opciones'), fBtn = ficha.querySelector('.f-btn'),
+        aplicar = q('.boton-app'), num = aplicar.querySelector('i'), plural = aplicar.querySelector('u'), vacio = q('.vacio');
+    ficha.querySelectorAll('.campo').forEach(function (c) { campos[c.dataset.c] = c; });
     var vuela = document.createElement('span'); vuela.className = 'vuela'; dis.appendChild(vuela);
-    var zs = Array.prototype.map.call(dis.querySelectorAll('.marcas .z'), function (g) { return { bq: g.querySelector('.bosquejo'), fin: g.querySelector('.final'), caja: caja(g.querySelector('.bosquejo')) }; });
-    var pins = dis.querySelectorAll('.pin'), lis = dis.querySelectorAll('.ajustes li');
+    var grupos = dis.querySelectorAll('.marcas .z'), pins = dis.querySelectorAll('.pin'), lis = dis.querySelectorAll('.ajustes li');
+    var ZD = [
+      { sugs: [['Una puerta', 'M66 414 H233 V603 H66 Z'], ['Gabinetes y horno', 'M66 414 H1186 V603 H66 Z'], ['Todo el mueble', 'M66 20 H1188 V628 H66 Z']], elige: 1, manual: true,
+        ficha: ['Gabinetes bajos', 'Color → azul marino mate'], ops: ['Laca mate, blanca', 'Laca mate, azul', 'Encino natural'], op: 1 },
+      { sugs: [['Jaladeras de alacenas', 'M140 218 H1125 V240 H140 Z'], ['Alacenas', 'M86 20 H1170 V244 H86 Z']], elige: 0,
+        ficha: ['Jaladeras de alacenas', 'Acabado → latón cepillado'], ops: ['Herrajes, negro mate', 'Herrajes, latón', 'Herrajes, acero'], op: 1 },
+      { sugs: [['Cubierta', 'M66 384 H1188 V414 H66 Z'], ['Cubierta y tarja', 'M66 380 H1188 V414 H66 Z']], elige: 0,
+        ficha: ['Cubierta', 'Material → cuarzo gris claro'], ops: ['Cubiertas, cuarzo', 'Cubiertas, granito', 'Cubiertas, laminado'], op: 0 }
+    ];
+    ZD.forEach(function (z, i) { var r = grupos[i].querySelector('.bosquejo'); z.bq = r; z.fin = grupos[i].querySelector('.final'); z.caja = caja(r); });
+    function herrOn(h) { Object.keys(herr).forEach(function (k) { herr[k].classList.toggle('on', k === h); }); }
+    function decir(txt) { if (txt) { pista.textContent = txt; pista.classList.add('ve'); } else pista.classList.remove('ve'); }
     function reinicio() {
-      zs.forEach(function (z) { z.bq.classList.remove('ve'); z.fin.classList.remove('ve'); });
-      pins.forEach(function (p) { p.classList.remove('ve'); }); lis.forEach(function (l) { l.classList.remove('ve', 'espera'); });
-      [nuevo, recu].forEach(function (e) { e.classList.remove('on'); }); pista.classList.remove('ve'); vacio.classList.add('ve');
-      aplicar.style.visibility = 'hidden'; num.textContent = '0'; vuela.style.opacity = 0;
+      ZD.forEach(function (z) { ve([z.bq, z.fin], false); });
+      ve([].concat([].slice.call(pins), [previa, quita, brocha, sug, conf, ficha, opciones]), false);
+      lis.forEach(function (l) { l.classList.remove('ve', 'espera'); });
+      nuevo.classList.remove('on'); herrOn(null); decir(null); vacio.classList.add('ve');
+      aplicar.style.visibility = 'hidden'; vuela.style.opacity = 0;
     }
-    var animApp = new Anim(app, async function (A, t) {
+    async function llenar(A, t, i, z) {
+      fNum.textContent = i + 1; Object.keys(campos).forEach(function (k) { campos[k].textContent = ''; campos[k].classList.remove('foco'); });
+      ficha.classList.add('ve'); await espera(A, t, 400);
+      cur.dataset.modo = 'flecha';
+      await mover(A, t, cur, rel(campos.pieza, dis), 600); await clic(A, t, cur); campos.pieza.classList.add('foco');
+      await teclear(A, t, campos.pieza, z.ficha[0]); campos.pieza.classList.remove('foco');
+      await mover(A, t, cur, rel(campos.cambio, dis), 450); await clic(A, t, cur); campos.cambio.classList.add('foco');
+      await teclear(A, t, campos.cambio, z.ficha[1]); campos.cambio.classList.remove('foco');
+      await mover(A, t, cur, rel(campos.acabado, dis), 450); await clic(A, t, cur);
+      opciones.innerHTML = z.ops.map(function (o) { return '<span>' + o + '</span>'; }).join(''); opciones.classList.add('ve');
+      var op = opciones.children[z.op];
+      await mover(A, t, cur, rel(op, dis), 500); op.classList.add('on'); await clic(A, t, cur);
+      campos.acabado.textContent = z.ops[z.op]; opciones.classList.remove('ve');
+      await mover(A, t, cur, rel(fBtn, dis), 550); await clic(A, t, cur, fBtn);
+      ficha.classList.remove('ve');
+    }
+    animApp = new Anim(app, async function (A, t) {
       reinicio(); cur.dataset.modo = 'flecha'; cur.classList.remove('ve');
-      saltar(cur, rel(dis.querySelector('.ajustes .app-tit'), dis)); await espera(A, t, 700); cur.classList.add('ve');
+      saltar(cur, rel(q('.ajustes .app-tit'), dis)); await espera(A, t, 700); cur.classList.add('ve');
       for (var i = 0; i < 3; i++) {
-        var z = zs[i];
-        cur.dataset.modo = 'flecha'; await mover(A, t, cur, rel(nuevo, dis), 750); await clic(A, t, cur, nuevo);
-        nuevo.classList.add('on'); recu.classList.add('on'); pista.classList.add('ve'); await espera(A, t, 350);
-        cur.dataset.modo = 'cruz'; await mover(A, t, cur, pt(lienzo, dis, z.caja[0], z.caja[1]), 700); await clic(A, t, cur);
+        var z = ZD[i];
+        // Nuevo ajuste + recuadro
+        cur.dataset.modo = 'flecha'; await mover(A, t, cur, rel(nuevo, dis), 700); await clic(A, t, cur, nuevo);
+        nuevo.classList.add('on'); herrOn('recuadro'); decir('Traza un recuadro sobre la pieza'); await espera(A, t, 300);
+        cur.dataset.modo = 'cruz'; await mover(A, t, cur, pt(lienzo, dis, z.caja[0], z.caja[1]), 650); await clic(A, t, cur);
         z.bq.setAttribute('width', 1); z.bq.setAttribute('height', 1); z.bq.classList.add('ve');
-        await trazar(A, t, z.bq, lienzo, dis, cur, z.caja[0], z.caja[1], z.caja[0] + z.caja[2], z.caja[1] + z.caja[3], 1000);
-        await espera(A, t, 250); z.bq.classList.remove('ve'); z.fin.classList.add('ve'); pista.classList.remove('ve');
-        await espera(A, t, 450); pins[i].classList.add('ve'); await espera(A, t, 450);
+        await trazar(A, t, z.bq, lienzo, dis, cur, z.caja[0], z.caja[1], z.caja[0] + z.caja[2], z.caja[1] + z.caja[3], 900);
+        await espera(A, t, 200); z.bq.classList.remove('ve');
+        // Sugerencias de la IA
+        decir('La IA sugiere contornos'); chips.innerHTML = z.sugs.map(function (s) { return '<span>' + s[0] + '</span>'; }).join('');
+        sug.classList.add('ve'); cur.dataset.modo = 'flecha'; await espera(A, t, 300);
+        for (var k = 0; k < z.sugs.length; k++) {
+          [].forEach.call(chips.children, function (c, j) { c.classList.toggle('on', j === k); });
+          previa.setAttribute('d', z.sugs[k][1]); previa.classList.add('ve');
+          await mover(A, t, cur, rel(chips.children[k], dis), 420); await espera(A, t, 650);
+        }
+        var el = chips.children[z.elige];
+        [].forEach.call(chips.children, function (c, j) { c.classList.toggle('on', j === z.elige); });
+        previa.setAttribute('d', z.sugs[z.elige][1]);
+        await mover(A, t, cur, rel(el, dis), 400); await clic(A, t, cur, el);
+        sug.classList.remove('ve');
+        if (z.manual) {
+          // Ninguna es exacta: se corrige a mano
+          decir('Ninguna es exacta: sobra el horno y falta el zócalo'); await espera(A, t, 1400);
+          await mover(A, t, cur, rel(herr.quitar, dis), 650); await clic(A, t, cur, herr.quitar); herrOn('quitar');
+          decir('Quitar área: un clic sobre lo que sobra');
+          cur.dataset.modo = 'cruz'; await mover(A, t, cur, pt(lienzo, dis, 920, 508), 700); await clic(A, t, cur);
+          quita.classList.add('ve'); await espera(A, t, 500);
+          previa.setAttribute('d', 'M66 414 H819 V603 H1020 V414 H1186 V603 H66 Z'); quita.classList.remove('ve'); await espera(A, t, 500);
+          cur.dataset.modo = 'flecha'; await mover(A, t, cur, rel(herr.brocha, dis), 650); await clic(A, t, cur, herr.brocha); herrOn('brocha');
+          decir('Brocha: se pinta lo que falta');
+          cur.dataset.modo = 'cruz'; await mover(A, t, cur, pt(lienzo, dis, 72, 616), 700); await clic(A, t, cur);
+          brocha.setAttribute('x2', 72); brocha.classList.add('ve'); cur.style.transition = 'opacity .3s';
+          await animar(A, t, 1100, function (e) { var x = 72 + (1180 - 72) * e; brocha.setAttribute('x2', x); var p = pt(lienzo, dis, x, 616); cur.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)'; });
+          previa.setAttribute('d', 'M66 414 H819 V603 H1020 V414 H1186 V628 H66 Z'); brocha.classList.remove('ve'); await espera(A, t, 500);
+        }
+        // Confirmar
+        decir('Confirma la zona'); conf.classList.add('ve'); cur.dataset.modo = 'flecha';
+        await mover(A, t, cur, rel(confSi, dis), 600); await clic(A, t, cur, confSi);
+        conf.classList.remove('ve'); previa.classList.remove('ve'); z.fin.classList.add('ve'); decir(null); herrOn(null); nuevo.classList.remove('on');
+        await espera(A, t, 300); pins[i].classList.add('ve'); await espera(A, t, 400);
+        // Se escribe el ajuste
+        await llenar(A, t, i, z);
+        // El número viaja a la lista
         vacio.classList.remove('ve'); lis[i].classList.add('ve', 'espera');
         var de = rel(pins[i], dis), a = rel(lis[i].querySelector('b'), dis);
         vuela.textContent = i + 1; vuela.style.transition = 'none'; vuela.style.transform = 'translate(' + de.x + 'px,' + de.y + 'px)'; vuela.style.opacity = 1;
         vuela.getBoundingClientRect();
         vuela.style.transition = 'transform .8s cubic-bezier(.5,0,.2,1)'; vuela.style.transform = 'translate(' + a.x + 'px,' + a.y + 'px)';
         await espera(A, t, 820); vuela.style.opacity = 0; lis[i].classList.remove('espera');
-        num.textContent = i + 1; plural.style.display = i ? '' : 'none'; aplicar.style.visibility = 'visible'; nuevo.classList.remove('on'); recu.classList.remove('on');
-        await espera(A, t, 700);
+        num.textContent = i + 1; plural.style.display = i ? '' : 'none'; aplicar.style.visibility = 'visible';
+        await espera(A, t, 600);
       }
       cur.dataset.modo = 'flecha'; await mover(A, t, cur, rel(aplicar, dis), 800); await clic(A, t, cur, aplicar);
       await espera(A, t, 2600); cur.classList.remove('ve'); await espera(A, t, 900);
     }, function () { return dis.classList.contains('on'); });
     window.addEventListener('resize', function () { if (animApp.on) { animApp.on = false; animApp.tok++; animApp.refrescar(); } });
   })();
+
 </script>
 
 </body>
