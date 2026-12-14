@@ -238,6 +238,11 @@
   .tabla-app .t-cab { font-size: 0.625rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; padding: 8px 0; }
   .tabla-app strong { color: var(--a-tx); font-weight: 600; }
   .tabla-app .sig { color: var(--a-tx); font-weight: 600; }
+  @media (max-width: 900px) {
+    .tabla-app > div { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 4px; padding: 10px 0; font-size: 0.75rem; }
+    .tabla-app > div > span:first-child { grid-column: 1 / -1; font-size: 0.8125rem; }
+    .tabla-app > div > span:last-child { justify-self: start; }
+  }
   .est { justify-self: start; padding: 3px 8px; font-size: 0.6875rem; font-weight: 600; }
   .est.hecho { background: #E3EEDD; color: #2F5A22; }
   .est.proceso { background: #FFF1C2; color: #6B5200; }
@@ -450,11 +455,18 @@
   .proceso li.hecho i::before { content: '✓'; }
   @keyframes gira { to { transform: rotate(360deg); } }
   .proceso .p-nota { display: block; margin-top: 8px; font-size: 0.6875rem; opacity: 0.6; }
+  @media (max-width: 600px) {
+    .js-traza .proceso { padding: 10px 12px; }
+    .proceso .p-tit { margin-bottom: 6px; }
+    .proceso li { padding: 4px 0; }
+    .proceso .p-nota { margin-top: 5px; }
+  }
   .js-traza .listo { display: block; position: absolute; left: 10px; bottom: 10px; z-index: 3; padding: 6px 10px; background: rgba(10, 10, 10, 0.86); color: #F1EADC; font-size: 0.6875rem; opacity: 0; transition: opacity 0.35s; pointer-events: none; }
   .js-traza .listo.ve { opacity: 1; }
   .listo b { color: #FFC400; }
   .js-traza .vlinea .v4.ve { display: inline-block; animation: li-entra 0.4s var(--ease); }
   .js-traza .vlinea .v3.antes { border-color: var(--a-ln); font-weight: 400; color: var(--a-mu); }
+  @media (max-width: 600px) { .nav .nav-largo { display: none; } }
   /* ── Notas de voz ── */
   .voz { margin-top: clamp(48px, 6vw, 80px); }
   .voz-tit { margin: 10px 0 0; max-width: 30ch; font-size: clamp(1.375rem, 2.4vw, 2rem); }
@@ -520,7 +532,7 @@
 <nav class="nav" aria-label="Principal">
   <div class="nav-int">
     <a class="marca" href="#inicio" aria-label="Sentido"><img src="/assets/logo-sentido-nombre-light.png" alt="Sentido" /></a>
-    <a class="boton" href="#contacto">Platicar el sistema <span class="fl">→</span></a>
+    <a class="boton" href="#contacto">Platicar<span class="nav-largo"> el sistema</span> <span class="fl">→</span></a>
   </div>
 </nav>
 
@@ -1151,6 +1163,9 @@
     function abrir(et) {
       tabs.forEach(function (t) { var on = t.dataset.etapa === et; t.classList.toggle('activa', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
       app.querySelectorAll('.vista').forEach(function (p) { p.classList.toggle('on', p.dataset.etapa === et); });
+      // En móvil la lista de etapas se desplaza de lado: llevar la etapa activa a la vista
+      var act = app.querySelector('.app-lado li.activa'), ul = act && act.parentElement;
+      if (ul && ul.scrollWidth > ul.clientWidth) { var x = act.offsetLeft - ul.offsetLeft - (ul.clientWidth - act.offsetWidth) / 2; ul.scrollTo({ left: Math.max(0, x), behavior: 'smooth' }); }
       if (animApp) animApp.refrescar();
     }
     tabs.forEach(function (t) {
@@ -1161,15 +1176,26 @@
     if (!MO) return;
 
     function Anim(raiz, ciclo, puede) {
-      var A = this; A.tok = 0; A.on = false; A.visible = false;
+      // visible: suficiente para arrancar · enVista: algo en pantalla (si sale, se pausa; no se reinicia)
+      var A = this; A.tok = 0; A.on = false; A.visible = false; A.enVista = false;
       A.refrescar = function () {
-        var debe = A.visible && (!puede || puede());
-        if (debe && !A.on) { A.on = true; var t = ++A.tok; (async function () { try { while (true) { await ciclo(A, t); } } catch (e) {} })(); }
-        else if (!debe && A.on) { A.on = false; A.tok++; }
+        var ok = !puede || puede();
+        if (ok && A.visible && !A.on) { A.on = true; var t = ++A.tok; (async function () { try { while (true) { await ciclo(A, t); } } catch (e) {} })(); }
+        else if (!ok && A.on) { A.on = false; A.tok++; }
       };
-      new IntersectionObserver(function (es) { A.visible = es[0].isIntersecting; A.refrescar(); }, { threshold: 0.3 }).observe(raiz);
+      new IntersectionObserver(function (es) {
+        var e = es[0];
+        A.enVista = e.isIntersecting;
+        A.visible = e.isIntersecting && (e.intersectionRatio >= 0.3 || e.intersectionRect.height >= window.innerHeight * 0.4);
+        A.refrescar();
+      }, { threshold: [0, 0.1, 0.2, 0.3, 0.5] }).observe(raiz);
     }
-    function espera(A, t, ms) { return new Promise(function (ok, no) { setTimeout(function () { (A.on && A.tok === t) ? ok() : no('alto'); }, ms); }); }
+    function espera(A, t, ms) {
+      return new Promise(function (ok, no) {
+        function listo() { if (!(A.on && A.tok === t)) return no('alto'); if (A.enVista) return ok(); setTimeout(listo, 250); }
+        setTimeout(listo, ms);
+      });
+    }
     function rel(el, cont) { var r = el.getBoundingClientRect(), c = cont.getBoundingClientRect(); return { x: r.left - c.left + r.width / 2, y: r.top - c.top + r.height / 2 }; }
     function pt(lienzo, cont, vx, vy) { var r = lienzo.getBoundingClientRect(), c = cont.getBoundingClientRect(); return { x: r.left - c.left + vx / VW * r.width, y: r.top - c.top + vy / VH * r.height }; }
     function mover(A, t, cur, p, ms) { cur.style.transition = 'transform ' + ms + 'ms cubic-bezier(.45,0,.2,1), opacity .3s'; cur.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)'; return espera(A, t, ms + 40); }
@@ -1340,13 +1366,18 @@
       await espera(A, t, 500); proceso.classList.remove('ve'); res.classList.add('ve');
       listo.innerHTML = '<b>v4</b> · 3 ajustes aplicados, lo demás intacto'; listo.classList.add('ve');
       v3.classList.add('antes'); v3.textContent = 'v3'; v4.classList.add('ve');
-      await espera(A, t, 3200);
+      await espera(A, t, 4500);
       // Antes y después
-      res.classList.remove('ve'); listo.innerHTML = 'Antes · <b>v3</b>'; await espera(A, t, 1700);
-      res.classList.add('ve'); listo.innerHTML = 'Después · <b>v4</b>'; await espera(A, t, 2600);
-      await espera(A, t, 600);
+      res.classList.remove('ve'); listo.innerHTML = 'Antes · <b>v3</b>'; await espera(A, t, 1800);
+      res.classList.add('ve'); listo.innerHTML = 'Después · <b>v4</b>'; await espera(A, t, 4200);
     }, function () { return dis.classList.contains('on'); });
-    window.addEventListener('resize', function () { if (animApp.on) { animApp.on = false; animApp.tok++; animApp.refrescar(); } });
+    // Solo un cambio de ancho reinicia: en el celular la barra del navegador cambia el alto al hacer scroll
+    var anchoPrev = window.innerWidth;
+    window.addEventListener('resize', function () {
+      if (window.innerWidth === anchoPrev) return;
+      anchoPrev = window.innerWidth;
+      if (animApp.on) { animApp.on = false; animApp.tok++; animApp.refrescar(); }
+    });
   })();
 
 </script>
