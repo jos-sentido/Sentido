@@ -431,6 +431,30 @@
   .llega h3 { margin-bottom: 8px; font-size: clamp(1.125rem, 1.6vw, 1.375rem); }
   .llega p { margin: 0; color: var(--hueso-2); font-size: 0.9375rem; line-height: 1.6; }
   @media (max-width: 600px) { .llega-g { grid-template-columns: 1fr; } .llega-g > div + div { padding-left: 0; border-left: none; } }
+  /* ── Resultado de aplicar los ajustes ── */
+  .app-lienzo .res { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.9s var(--ease); pointer-events: none; }
+  .app-lienzo .res.ve { opacity: 1; }
+  .proceso, .listo { display: none; }
+  .vlinea .v4 { display: none; }
+  .js-traza .proceso { display: block; position: absolute; left: 50%; top: 50%; z-index: 4; width: min(300px, calc(100% - 24px)); padding: 14px 16px; transform: translate(-50%, -46%); background: rgba(10, 10, 10, 0.9); color: #F1EADC; font-size: 0.75rem; opacity: 0; transition: opacity 0.3s, transform 0.3s var(--ease); pointer-events: none; }
+  .js-traza .proceso.ve { opacity: 1; transform: translate(-50%, -50%); }
+  .proceso .p-tit { display: block; margin-bottom: 10px; font-size: 0.625rem; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.7; }
+  .proceso ol { list-style: none; margin: 0; padding: 0; }
+  .proceso li { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid rgba(241, 234, 220, 0.12); opacity: 0.45; transition: opacity 0.3s; }
+  .proceso li b { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #FFC400; color: #0A0A0A; font-size: 0.625rem; }
+  .proceso li i { margin-left: auto; width: 12px; height: 12px; border-radius: 50%; border: 2px solid rgba(241, 234, 220, 0.3); }
+  .proceso li.hace { opacity: 1; }
+  .proceso li.hace i { border-color: #FFC400 transparent #FFC400 transparent; animation: gira 0.8s linear infinite; }
+  .proceso li.hecho { opacity: 1; }
+  .proceso li.hecho i { width: auto; height: auto; border: none; animation: none; color: #FFC400; font-style: normal; font-weight: 700; }
+  .proceso li.hecho i::before { content: '✓'; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+  .proceso .p-nota { display: block; margin-top: 8px; font-size: 0.6875rem; opacity: 0.6; }
+  .js-traza .listo { display: block; position: absolute; left: 10px; bottom: 10px; z-index: 3; padding: 6px 10px; background: rgba(10, 10, 10, 0.86); color: #F1EADC; font-size: 0.6875rem; opacity: 0; transition: opacity 0.35s; pointer-events: none; }
+  .js-traza .listo.ve { opacity: 1; }
+  .listo b { color: #FFC400; }
+  .js-traza .vlinea .v4.ve { display: inline-block; animation: li-entra 0.4s var(--ease); }
+  .js-traza .vlinea .v3.antes { border-color: var(--a-ln); font-weight: 400; color: var(--a-mu); }
 </style>
 <script>
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('mo');
@@ -700,6 +724,7 @@
                 </div>
                 <div class="lienzo app-lienzo traza">
                   <img src="/propuestas/sistema-lily/img/render-1-original.webp" alt="" loading="lazy" width="1400" height="792" />
+                  <img class="res" src="/propuestas/sistema-lily/img/render-4-ajustes.webp" alt="" loading="lazy" width="1400" height="792" aria-hidden="true" />
                   <svg class="marcas" viewBox="0 0 1200 678" preserveAspectRatio="none" aria-hidden="true">
                     <g class="z" data-z="0"><rect class="bosquejo" x="52" y="400" width="1144" height="240"/><g class="final"><path class="area" d="M66 414 H819 V603 H1020 V414 H1186 V628 H66 Z"/><path class="borde" d="M66 414 H819 V603 H1020 V414 H1186 V628 H66 Z"/></g></g>
                     <g class="z" data-z="1"><rect class="bosquejo" x="126" y="204" width="1016" height="50"/><g class="final"><path class="area" d="M140 218 H1125 V240 H140 Z"/><path class="borde" d="M140 218 H1125 V240 H140 Z"/></g></g>
@@ -711,6 +736,8 @@
                   <span class="pista-traza"></span>
                   <div class="sugerencias"><span class="s-tit">Contornos sugeridos</span><div class="s-chips"></div></div>
                   <span class="confirma"><span class="si">✓ Confirmar zona</span><span>Ajustar</span></span>
+                  <div class="proceso" aria-hidden="true"><span class="p-tit">Aplicando ajustes</span><ol><li><b>1</b>Gabinetes bajos<i></i></li><li><b>2</b>Jaladeras de alacenas<i></i></li><li><b>3</b>Cubierta<i></i></li></ol><span class="p-nota">Cada zona se edita por separado y se reintegra sobre el render</span></div>
+                  <span class="listo" aria-hidden="true"></span>
                   <span class="pin" data-z="0" style="left:27%;top:76%">1</span>
                   <span class="pin" data-z="1" style="left:50%;top:33%">2</span>
                   <span class="pin" data-z="2" style="left:66%;top:59%">3</span>
@@ -737,7 +764,7 @@
             <div class="app-pie">
               <div class="versiones">
                 <span class="app-tit">Versiones</span>
-                <div class="vlinea"><span>v1 · Render inicial</span><span>v2 · Cambio de horno</span><span class="vig">v3 · Vigente</span></div>
+                <div class="vlinea"><span>v1 · Render inicial</span><span>v2 · Cambio de horno</span><span class="vig v3">v3 · Vigente</span><span class="vig v4">v4 · Vigente</span></div>
               </div>
               <div class="tareas">
                 <span class="app-tit">Pendientes</span>
@@ -1117,6 +1144,7 @@
         pista = q('.pista-traza'), sug = q('.sugerencias'), chips = q('.s-chips'), conf = q('.confirma'), confSi = conf.querySelector('.si'),
         previa = q('.previa'), quita = q('.quita'), brocha = q('.trazo-brocha'),
         ficha = q('.ficha'), fNum = ficha.querySelector('.f-cab b'), campos = {}, opciones = ficha.querySelector('.opciones'), fBtn = ficha.querySelector('.f-btn'),
+        res = q('.res'), proceso = q('.proceso'), pasos = proceso.querySelectorAll('li'), listo = q('.listo'), v3 = q('.vlinea .v3'), v4 = q('.vlinea .v4'),
         aplicar = q('.boton-app'), num = aplicar.querySelector('i'), plural = aplicar.querySelector('u'), vacio = q('.vacio');
     ficha.querySelectorAll('.campo').forEach(function (c) { campos[c.dataset.c] = c; });
     var vuela = document.createElement('span'); vuela.className = 'vuela'; dis.appendChild(vuela);
@@ -1138,6 +1166,8 @@
       lis.forEach(function (l) { l.classList.remove('ve', 'espera'); });
       nuevo.classList.remove('on'); herrOn(null); decir(null); vacio.classList.add('ve');
       aplicar.style.visibility = 'hidden'; vuela.style.opacity = 0;
+      ve([res, proceso, listo, v4], false); pasos.forEach(function (p) { p.className = ''; });
+      v3.classList.remove('antes'); v3.textContent = 'v3 · Vigente';
     }
     async function llenar(A, t, i, z) {
       fNum.textContent = i + 1; Object.keys(campos).forEach(function (k) { campos[k].textContent = ''; campos[k].classList.remove('foco'); });
@@ -1213,7 +1243,19 @@
         await espera(A, t, 600);
       }
       cur.dataset.modo = 'flecha'; await mover(A, t, cur, rel(aplicar, dis), 800); await clic(A, t, cur, aplicar);
-      await espera(A, t, 2600); cur.classList.remove('ve'); await espera(A, t, 900);
+      // Se aplican los ajustes: proceso por zona y resultado real sobre el render
+      cur.classList.remove('ve'); aplicar.style.visibility = 'hidden';
+      ve([].slice.call(pins), false); ZD.forEach(function (z) { z.fin.classList.remove('ve'); });
+      proceso.classList.add('ve'); await espera(A, t, 400);
+      for (var j = 0; j < 3; j++) { pasos[j].className = 'hace'; await espera(A, t, 1100); pasos[j].className = 'hecho'; }
+      await espera(A, t, 500); proceso.classList.remove('ve'); res.classList.add('ve');
+      listo.innerHTML = '<b>v4</b> · 3 ajustes aplicados, lo demás intacto'; listo.classList.add('ve');
+      v3.classList.add('antes'); v3.textContent = 'v3'; v4.classList.add('ve');
+      await espera(A, t, 3200);
+      // Antes y después
+      res.classList.remove('ve'); listo.innerHTML = 'Antes · <b>v3</b>'; await espera(A, t, 1700);
+      res.classList.add('ve'); listo.innerHTML = 'Después · <b>v4</b>'; await espera(A, t, 2600);
+      await espera(A, t, 600);
     }, function () { return dis.classList.contains('on'); });
     window.addEventListener('resize', function () { if (animApp.on) { animApp.on = false; animApp.tok++; animApp.refrescar(); } });
   })();
