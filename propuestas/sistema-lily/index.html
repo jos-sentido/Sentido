@@ -70,8 +70,20 @@
   .flujo li::after { content: ''; position: absolute; left: 0; right: 0; top: -2px; height: 2px; background: var(--hueso-3); transform-origin: left; }
   .flujo li.clave::after { background: var(--hueso); }
   .flujo li + li::before { content: '→'; position: absolute; left: calc(-1 * clamp(22px, 2.6vw, 36px) / 2 - 6px); top: 26px; color: var(--hueso-3); font-size: 1rem; }
-  .flujo .fase { display: inline-block; font-size: 0.625rem; font-weight: var(--fuerte); letter-spacing: 0.18em; padding: 4px 7px; border: 1px solid var(--linea-2); color: var(--hueso-3); margin-bottom: 12px; }
-  .flujo li.clave .fase { background: var(--hueso); color: var(--tinta); border-color: var(--hueso); }
+  .fase { display: inline-block; font-size: 0.625rem; font-weight: var(--fuerte); letter-spacing: 0.16em; text-transform: uppercase; padding: 4px 7px; border: 1px solid transparent; line-height: 1.2; vertical-align: middle; }
+  .fase.f1 { background: var(--hueso); color: var(--tinta); border-color: var(--hueso); }
+  .fase.f2 { background: var(--hueso-3); color: var(--tinta); border-color: var(--hueso-3); }
+  .fase.f3 { background: transparent; color: var(--hueso); border: 1px dashed var(--hueso); }
+  .fase.mini { margin-left: 4px; padding: 2px 6px; letter-spacing: 0; font-size: 0.625rem; }
+  .rotulo .fase { margin-left: 8px; letter-spacing: 0.16em; }
+  .flujo .fase { margin-bottom: 12px; }
+  .fases-clave { margin: 0 0 clamp(26px, 3vw, 40px); }
+  .fc-rej { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 12px; border-top: 1px solid var(--linea-2); }
+  .fc-rej > div { padding: 16px 20px 4px 0; }
+  .fc-rej > div + div { padding-left: 20px; border-left: 1px solid var(--linea); }
+  .fc-rej strong { display: block; margin-top: 10px; color: var(--hueso); font-weight: var(--fuerte); }
+  .fc-rej small { display: block; margin-top: 4px; font-size: 0.875rem; line-height: 1.5; color: var(--hueso-2); }
+  @media (max-width: 760px) { .fc-rej { grid-template-columns: 1fr; } .fc-rej > div + div { padding-left: 0; border-left: none; border-top: 1px solid var(--linea); } }
   .flujo h4 { margin: 0 0 6px; }
   .flujo p { margin: 0; font-size: 0.875rem; line-height: 1.55; color: var(--hueso-2); }
   .pulso { position: absolute; top: -4px; left: 0; width: 8px; height: 8px; background: var(--hueso); transform: rotate(45deg); opacity: 0; z-index: 1; pointer-events: none; }
@@ -336,31 +348,34 @@
       <h2>Cómo funciona.</h2>
       <p>Un flujo de trabajo arriba y un solo expediente abajo. Cada paso guarda lo que pasó, y el asistente trabaja sobre ese mismo registro.</p>
     </div>
+    <div class="fases-clave">
+      <span class="rotulo">Se construye en tres fases · cada etiqueta del diagrama indica en cuál</span>
+      <div class="fc-rej">
+        <div><span class="fase f1">Fase 1</span><strong>Estudio de renders</strong><small>Entrada, validación, render y ajustes, catálogo y versiones.</small></div>
+        <div><span class="fase f2">Fase 2</span><strong>Seguimiento comercial</strong><small>Aprobación, conversaciones, tareas y tablero por etapa.</small></div>
+        <div><span class="fase f3">Fase 3</span><strong>Asistente y obra</strong><small>El asistente que consulta y acciona, y producción y obra.</small></div>
+      </div>
+    </div>
     <div class="mapa" data-anima>
       <div class="mapa-capa mapa-capa--ia">
-        <div class="capa-tit"><svg class="ico ico-capa" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 5h16v11H10l-5 4v-4H4z"/><circle class="punto" cx="8.5" cy="10.5" r="1"/><circle class="punto" cx="12" cy="10.5" r="1"/><circle class="punto" cx="15.5" cy="10.5" r="1"/></svg><div><span class="rotulo">Capa de IA · Fase 3</span><h3>Asistente</h3></div></div>
+        <div class="capa-tit"><svg class="ico ico-capa" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 5h16v11H10l-5 4v-4H4z"/><circle class="punto" cx="8.5" cy="10.5" r="1"/><circle class="punto" cx="12" cy="10.5" r="1"/><circle class="punto" cx="15.5" cy="10.5" r="1"/></svg><div><span class="rotulo">Capa de IA <span class="fase f3">Fase 3</span></span><h3>Asistente</h3></div></div>
         <p>Se le pregunta o se le pide desde el teléfono: qué acabado aprobó una clienta, qué cotizaciones faltan, que arme el reporte del martes.</p>
       </div>
       <div class="mapa-enlace"><span class="flecha" aria-hidden="true"><svg viewBox="0 0 16 52"><line x1="8" y1="1" x2="8" y2="49"/><path d="M2.5 43 L8 49.5 L13.5 43"/></svg><i></i><i></i></span>Consulta y acciona sobre el flujo</div>
       <div class="flujo-env">
         <span class="pulso" aria-hidden="true"></span>
         <ol class="flujo">
-          <li style="--i:0"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 3h10l4 4v14H5z"/><path pathLength="1" d="M15 3v4h4"/><path pathLength="1" d="M8.5 12h7"/><path pathLength="1" d="M8.5 16h4.5"/></svg><span class="fase">FASE 1</span><h4>Entrada</h4><p>Planos del constructor o del arquitecto, mensajes y notas de voz.</p></li>
-          <li style="--i:1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 4h14v16H5z"/><path pathLength="1" d="M8 9.2l1.4 1.4L12 8"/><path pathLength="1" d="M14 9.3h2.5"/><path pathLength="1" d="M8 15.2l1.4 1.4L12 14"/><path pathLength="1" d="M14 15.3h2.5"/></svg><span class="fase">FASE 1</span><h4>Validación</h4><p>Se revisa contra lo que el taller sí fabrica. La IA pregunta lo que falta.</p></li>
-          <li class="clave" style="--i:2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 5h18v14H3z"/><path pathLength="1" d="M3 16l5-5 4 4 2.5-2.5L21 19"/><rect class="hormigas" x="12.5" y="7.5" width="6" height="4.5"/></svg><span class="fase">FASE 1</span><h4>Render y ajustes</h4><p>Se genera el render y se edita solo la zona marcada.</p></li>
-          <li style="--i:3"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18z"/><path pathLength="1" d="M8 12.4l2.7 2.7L16 9.4"/></svg><span class="fase">FASE 2</span><h4>Aprobación</h4><p>Una sola versión vigente y la cotización, enviada con autorización.</p></li>
-          <li style="--i:4"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 21h18"/><path pathLength="1" d="M6 21V9.5L12 5l6 4.5V21"/><path pathLength="1" d="M10 21v-5h4v5"/></svg><span class="fase">FASE 3</span><h4>Producción y obra</h4><p>Ficha de acabados al taller y estimación semanal a la constructora.</p></li>
+          <li style="--i:0"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 3h10l4 4v14H5z"/><path pathLength="1" d="M15 3v4h4"/><path pathLength="1" d="M8.5 12h7"/><path pathLength="1" d="M8.5 16h4.5"/></svg><span class="fase f1">Fase 1</span><h4>Entrada</h4><p>Planos del constructor o del arquitecto, mensajes y notas de voz.</p></li>
+          <li style="--i:1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 4h14v16H5z"/><path pathLength="1" d="M8 9.2l1.4 1.4L12 8"/><path pathLength="1" d="M14 9.3h2.5"/><path pathLength="1" d="M8 15.2l1.4 1.4L12 14"/><path pathLength="1" d="M14 15.3h2.5"/></svg><span class="fase f1">Fase 1</span><h4>Validación</h4><p>Se revisa contra lo que el taller sí fabrica. La IA pregunta lo que falta.</p></li>
+          <li class="clave" style="--i:2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 5h18v14H3z"/><path pathLength="1" d="M3 16l5-5 4 4 2.5-2.5L21 19"/><rect class="hormigas" x="12.5" y="7.5" width="6" height="4.5"/></svg><span class="fase f1">Fase 1</span><h4>Render y ajustes</h4><p>Se genera el render y se edita solo la zona marcada.</p></li>
+          <li style="--i:3"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18z"/><path pathLength="1" d="M8 12.4l2.7 2.7L16 9.4"/></svg><span class="fase f2">Fase 2</span><h4>Aprobación</h4><p>Una sola versión vigente y la cotización, enviada con autorización.</p></li>
+          <li style="--i:4"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 21h18"/><path pathLength="1" d="M6 21V9.5L12 5l6 4.5V21"/><path pathLength="1" d="M10 21v-5h4v5"/></svg><span class="fase f3">Fase 3</span><h4>Producción y obra</h4><p>Ficha de acabados al taller y estimación semanal a la constructora.</p></li>
         </ol>
       </div>
       <div class="mapa-enlace mapa-enlace--2"><span class="flecha" aria-hidden="true"><svg viewBox="0 0 16 52"><line x1="8" y1="1" x2="8" y2="49"/><path d="M2.5 43 L8 49.5 L13.5 43"/></svg><i></i><i></i></span>Todo queda guardado en</div>
       <div class="mapa-capa mapa-capa--base">
-        <div class="capa-tit"><svg class="ico ico-capa" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 6h6l2 2h10v11H3z"/><path pathLength="1" d="M3 11h18"/></svg><div><span class="rotulo">Base · un solo registro</span><h3>Expediente de cada cliente</h3></div></div>
-        <ul class="piezas"><li style="--i:0"><svg class="ico-mini" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4z"/><path pathLength="1" d="M13 16.5h7"/></svg>Catálogo de acabados</li><li style="--i:1"><svg class="ico-mini" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 4l8 4-8 4-8-4z"/><path pathLength="1" d="M4 12l8 4 8-4"/><path pathLength="1" d="M4 16l8 4 8-4"/></svg>Versiones de render</li><li style="--i:2"><svg class="ico-mini" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Conversaciones y archivos</li><li style="--i:3"><svg class="ico-mini" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 4h16v16H4z"/><path pathLength="1" d="M8 12.2l2.5 2.5L16 9.5"/></svg>Tareas y recordatorios</li><li style="--i:4"><svg class="ico-mini" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v6h-4z"/></svg>Tablero por etapa</li></ul>
-      </div>
-      <div class="leyenda">
-        <span><b>Fase 1</b>Estudio de renders</span>
-        <span><b>Fase 2</b>Seguimiento comercial</span>
-        <span><b>Fase 3</b>Asistente y obra</span>
+        <div class="capa-tit"><svg class="ico ico-capa" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 6h6l2 2h10v11H3z"/><path pathLength="1" d="M3 11h18"/></svg><div><span class="rotulo">Base · un solo registro <span class="fase f1">Fase 1</span> <span class="fase f2">Fase 2</span></span><h3>Expediente de cada cliente</h3></div></div>
+        <ul class="piezas"><li style="--i:0"><svg class="ico-mini" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4z"/><path pathLength="1" d="M13 16.5h7"/></svg>Catálogo de acabados<span class="fase f1 mini">1</span></li><li style="--i:1"><svg class="ico-mini" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 4l8 4-8 4-8-4z"/><path pathLength="1" d="M4 12l8 4 8-4"/><path pathLength="1" d="M4 16l8 4 8-4"/></svg>Versiones de render<span class="fase f1 mini">1</span></li><li style="--i:2"><svg class="ico-mini" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Conversaciones y archivos<span class="fase f2 mini">2</span></li><li style="--i:3"><svg class="ico-mini" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 4h16v16H4z"/><path pathLength="1" d="M8 12.2l2.5 2.5L16 9.5"/></svg>Tareas y recordatorios<span class="fase f2 mini">2</span></li><li style="--i:4"><svg class="ico-mini" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v6h-4z"/></svg>Tablero por etapa<span class="fase f2 mini">2</span></li></ul>
       </div>
     </div>
   </div>
@@ -382,13 +397,13 @@
     </div>
     <figure class="zona" data-anima aria-label="Edición por zona con renders reales">
       <div>
-        <div class="lienzo"><img src="img/render-1-original.webp" alt="Render de cocina con alacenas de encino y gabinetes bajos verde salvia" loading="lazy" width="1400" height="792" /></div>
+        <div class="lienzo"><img src="/propuestas/sistema-lily/img/render-1-original.webp" alt="Render de cocina con alacenas de encino y gabinetes bajos verde salvia" loading="lazy" width="1400" height="792" /></div>
         <span class="rotulo">1 · Render aprobado</span>
         <p>La clienta pide cambiar solo el color de los gabinetes bajos.</p>
       </div>
       <div>
         <div class="lienzo">
-          <img src="img/render-1-original.webp" alt="" loading="lazy" width="1400" height="792" />
+          <img src="/propuestas/sistema-lily/img/render-1-original.webp" alt="" loading="lazy" width="1400" height="792" />
           <svg class="marcas" viewBox="0 0 1200 678" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="M66 414 H819 V603 H1020 V414 H1186 V628 H66 Z"/><path class="borde" d="M66 414 H819 V603 H1020 V414 H1186 V628 H66 Z"/></svg>
           <span class="etiqueta" style="left:5.5%;top:54%"><b>1</b>Azul marino mate</span>
         </div>
@@ -397,8 +412,8 @@
       </div>
       <div>
         <div class="lienzo barrido">
-          <img src="img/render-1-original.webp" alt="" loading="lazy" width="1400" height="792" />
-          <img class="despues" src="img/render-3-ajustado.webp" alt="El mismo render con los gabinetes bajos en azul marino; todo lo demás idéntico" loading="lazy" width="1400" height="792" />
+          <img src="/propuestas/sistema-lily/img/render-1-original.webp" alt="" loading="lazy" width="1400" height="792" />
+          <img class="despues" src="/propuestas/sistema-lily/img/render-3-ajustado.webp" alt="El mismo render con los gabinetes bajos en azul marino; todo lo demás idéntico" loading="lazy" width="1400" height="792" />
         </div>
         <span class="rotulo">3 · Nueva versión</span>
         <p>Cambiaron los gabinetes. Alacenas, cubierta, horno y luz quedan idénticos: cero píxeles distintos fuera de la zona.</p>
@@ -451,7 +466,7 @@
           <div class="app-tabs"><span class="on">Renders</span><span>Conversación</span><span>Archivos</span><span>Tareas</span><span>Cotización</span></div>
           <div class="app-render">
             <div class="lienzo app-lienzo">
-              <img src="img/render-1-original.webp" alt="" loading="lazy" width="1400" height="792" />
+              <img src="/propuestas/sistema-lily/img/render-1-original.webp" alt="" loading="lazy" width="1400" height="792" />
               <svg class="marcas" viewBox="0 0 1200 678" preserveAspectRatio="none" aria-hidden="true">
                 <path class="area" d="M66 414 H819 V603 H1020 V414 H1186 V628 H66 Z"/><path class="borde" d="M66 414 H819 V603 H1020 V414 H1186 V628 H66 Z"/>
                 <path class="area" d="M140 218 H1125 V240 H140 Z"/><path class="borde" d="M140 218 H1125 V240 H140 Z"/>
