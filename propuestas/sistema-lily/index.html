@@ -230,7 +230,7 @@
   .app-lado li:focus-visible { outline: 2px solid var(--a-mk); outline-offset: -2px; }
   .lado-pista { margin: 16px 10px 0; font-size: 0.6875rem; line-height: 1.45; color: var(--a-mu); }
   .app-main { position: relative; }
-  .app .vista { display: none; }
+  .app .vista { display: none; position: relative; }
   .app .vista.on { display: block; animation: etapa-entra 0.35s var(--ease); }
   @keyframes etapa-entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   .tabla-app { margin-top: 16px; border-top: 1px solid var(--a-ln); }
@@ -282,7 +282,7 @@
   .c-cruz { fill: #0A0A0A; stroke: #0A0A0A; stroke-width: 2; filter: drop-shadow(0 0 1.2px #fff) drop-shadow(0 0 1.2px #fff); }
   .cursor[data-modo="flecha"] .c-cruz, .cursor[data-modo="cruz"] .c-flecha { display: none; }
   .cursor.press { scale: 0.85; }
-  .vuela { position: absolute; z-index: 6; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; background: var(--a-mk, #FFC400); color: #0A0A0A; font-weight: 700; font-size: 0.75rem; place-items: center; box-shadow: 0 6px 16px rgba(0,0,0,0.3); pointer-events: none; }
+  .vuela { position: absolute; left: 0; top: 0; z-index: 6; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; background: var(--a-mk, #FFC400); color: #0A0A0A; font-weight: 700; font-size: 0.75rem; place-items: center; box-shadow: 0 6px 16px rgba(0,0,0,0.3); pointer-events: none; }
 
   /* Estado animado (solo con JS y sin movimiento reducido) */
   .js-traza .cursor { display: block; opacity: 0; transition: opacity 0.3s; }
@@ -424,6 +424,13 @@
   .niveles > div:hover::after { opacity: 0.10; }
   .niveles .rotulo { transition: color 0.3s var(--ease); }
   .niveles > div:hover .rotulo { color: var(--hueso); }
+  .llega { margin-top: clamp(40px, 5vw, 64px); }
+  .llega-g { display: grid; grid-template-columns: 1fr 1fr; margin-top: 14px; border-top: 1px solid var(--linea); }
+  .llega-g > div { padding: 22px 24px 22px 0; border-bottom: 1px solid var(--linea); }
+  .llega-g > div + div { padding-left: 24px; border-left: 1px solid var(--linea); }
+  .llega h3 { margin-bottom: 8px; font-size: clamp(1.125rem, 1.6vw, 1.375rem); }
+  .llega p { margin: 0; color: var(--hueso-2); font-size: 0.9375rem; line-height: 1.6; }
+  @media (max-width: 600px) { .llega-g { grid-template-columns: 1fr; } .llega-g > div + div { padding-left: 0; border-left: none; } }
 </style>
 <script>
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('mo');
@@ -825,7 +832,7 @@
           <div class="msg bot" style="--d:1"><b class="ref">1</b>Registré en <strong>Cocina depto. 302</strong>: gabinetes bajos en azul marino mate (Laca mate, azul). Falta marcar la zona.<span class="tel-btns"><span>Abrir expediente</span></span></div>
           <div class="msg yo" style="--d:2">¿Qué cotizaciones faltan por enviar?</div>
           <div class="msg bot" style="--d:3"><b class="ref">2</b>Dos: Cocina 302 (v3), vence hoy, y Closet Valle Real.</div>
-          <div class="msg bot" style="--d:4"><b class="ref">3</b>La versión v4 de Cocina 302 está lista. ¿Se la envío a la clienta?<span class="tel-btns"><span class="pulsa">Enviar</span><span>Todavía no</span></span></div>
+          <div class="msg bot" style="--d:4"><b class="ref">3</b>La versión v4 de Cocina 302 está lista. ¿Cómo se la mando a la clienta?<span class="tel-btns"><span class="pulsa">Correo</span><span>WhatsApp</span><span>Todavía no</span></span></div>
           <div class="msg yo" style="--d:5"><span class="foto">Foto</span>Terminé cocina depto. 905</div>
           <div class="msg bot" style="--d:6"><b class="ref">4</b>Lo agregué al reporte del martes de Torre Lumen.</div>
         </div>
@@ -835,7 +842,7 @@
         <ol>
           <li style="--d:1"><b>1</b><div><span class="tipo t-reg">Registra</span><strong>Ajuste solicitado · Cocina depto. 302</strong><p>Desde el audio de la clienta. Queda pendiente de marcar la zona en el render.</p></div></li>
           <li style="--d:3"><b>2</b><div><span class="tipo t-con">Consulta</span><strong>Sin cambios</strong><p>Lee las etapas y las tareas; no modifica nada.</p></div></li>
-          <li style="--d:5"><b>3</b><div><span class="tipo t-act">Actúa con confirmación</span><strong>v4 enviada a la clienta</strong><p>Solo después de que el vendedor tocó “Enviar”. Queda quién autorizó y cuándo.</p></div></li>
+          <li style="--d:5"><b>3</b><div><span class="tipo t-act">Actúa con confirmación</span><strong>v4 enviada a la clienta por correo</strong><p>Sale del correo de la empresa con una liga para ver y aprobar la versión, solo después de que el vendedor tocó “Correo”. Queda quién autorizó y cuándo.</p></div></li>
           <li style="--d:7"><b>4</b><div><span class="tipo t-reg">Registra</span><strong>Avance de obra · Torre Lumen</strong><p>La foto entra al reporte semanal y a la estimación del martes.</p></div></li>
         </ol>
       </div>
@@ -844,7 +851,7 @@
     <div class="niveles">
       <div><span class="rotulo">Consulta</span><h3>Pregunta lo que sea del registro</h3><p>Qué acabado aprobó una clienta, qué cotizaciones faltan, en qué etapa va un proyecto. No cambia nada.</p></div>
       <div><span class="rotulo">Registra</span><h3>Anota sin que nadie capture</h3><p>Notas, tareas, recordatorios, solicitudes de ajuste desde un audio, avances de obra. Directo, y queda en el historial.</p></div>
-      <div><span class="rotulo">Actúa con tu confirmación</span><h3>Prepara y pregunta antes</h3><p>Enviar una cotización o una versión, mandar la estimación a la constructora, mover de etapa. Siempre con botón de confirmar.</p></div>
+      <div><span class="rotulo">Actúa con tu confirmación</span><h3>Prepara y pregunta antes</h3><p>Enviar una cotización o una versión por correo, mandar la estimación a la constructora, mover de etapa. Siempre con botón de confirmar.</p></div>
       <div><span class="rotulo">No hace</span><h3>Lo que pide ojo humano</h3><p>Marcar zonas en el render, aprobar por la clienta, cambiar precios o el catálogo, borrar información.</p></div>
     </div>
 
@@ -856,6 +863,13 @@
       <div><span>Avisos del asistente</span><span>Escribe primero cuando hace falta: recordatorios, versiones listas</span><span>Fuera de 24 horas, solo con plantillas aprobadas</span></div>
       <div><span>Audios, fotos y botones</span><span>Sí</span><span>Sí</span></div>
       <div><span>Lo que manda la clienta</span><span>Se reenvía de WhatsApp a Telegram en dos toques</span><span>—</span></div>
+    </div>
+    <div class="llega">
+      <span class="rotulo">Cómo le llega a la clienta</span>
+      <div class="llega-g">
+        <div><h3>Por correo</h3><p>El sistema lo envía desde el correo de la empresa, con una liga para ver la versión o la cotización y aprobarla. Todo queda registrado en el expediente.</p></div>
+        <div><h3>Por WhatsApp</h3><p>El asistente arma el mensaje con la liga y lo abre en el WhatsApp del vendedor: él solo toca enviar. La conversación sigue saliendo de su número, como hoy.</p></div>
+      </div>
     </div>
     <p class="tnota">El asistente no depende del canal: la lógica vive en el sistema. Si el equipo prefiere WhatsApp más adelante, se conecta sin rehacer nada, y el chat del sistema funciona igual desde el celular.</p>
   </div>
