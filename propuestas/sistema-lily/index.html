@@ -53,6 +53,41 @@
     .esquemas { grid-template-columns: 1fr; }
     .esquemas > div + div { padding-left: 0; border-left: none; }
   }
+  /* ── Mapa del sistema: capa IA · flujo · expediente ── */
+  .mapa { margin-top: clamp(8px, 1vw, 14px); }
+  .mapa-capa { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr); gap: clamp(14px, 3vw, 40px); align-items: center; padding: clamp(20px, 2.4vw, 28px) clamp(18px, 2.4vw, 30px); border: 1px solid var(--linea-2); }
+  .mapa-capa h3 { margin: 6px 0 0; }
+  .mapa-capa p { margin: 0; color: var(--hueso-2); font-size: 0.9375rem; line-height: 1.6; }
+  .mapa-capa--base { background: var(--tinta-2); border-color: var(--linea-2); }
+  .mapa-enlace { display: flex; align-items: center; gap: 12px; padding: 14px 0 14px clamp(18px, 2.4vw, 30px); font-size: 0.6875rem; font-weight: var(--fuerte); letter-spacing: 0.2em; text-transform: uppercase; color: var(--hueso-3); }
+  .mapa-enlace::before { content: ''; width: 1px; height: 30px; background: var(--hueso-3); }
+  .mapa-enlace .fl { font-size: 0.9rem; letter-spacing: 0; }
+  .flujo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(22px, 2.6vw, 36px); }
+  .flujo li { position: relative; padding-top: 18px; border-top: 2px solid var(--linea-2); }
+  .flujo li + li::before { content: '→'; position: absolute; left: calc(-1 * clamp(22px, 2.6vw, 36px) / 2 - 6px); top: 30px; color: var(--hueso-3); font-size: 1rem; }
+  .flujo li.clave { border-top-color: var(--hueso); }
+  .flujo .fase { display: inline-block; font-size: 0.625rem; font-weight: var(--fuerte); letter-spacing: 0.18em; padding: 4px 7px; border: 1px solid var(--linea-2); color: var(--hueso-3); margin-bottom: 12px; }
+  .flujo li.clave .fase { background: var(--hueso); color: var(--tinta); border-color: var(--hueso); }
+  .flujo h4 { margin: 0 0 6px; }
+  .flujo p { margin: 0; font-size: 0.875rem; line-height: 1.55; color: var(--hueso-2); }
+  .piezas { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .piezas li { font-size: 0.8125rem; padding: 7px 11px; border: 1px solid var(--linea-2); color: var(--hueso-2); }
+  .leyenda { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 20px; font-size: 0.8125rem; color: var(--hueso-3); }
+  .leyenda b { font-weight: var(--fuerte); color: var(--hueso); margin-right: 6px; }
+  @media (max-width: 900px) {
+    .mapa-capa { grid-template-columns: 1fr; }
+    .flujo { grid-template-columns: 1fr; gap: 26px; }
+    .flujo li + li::before { content: '↓'; left: 0; top: -24px; }
+  }
+
+  /* ── Edición por zona: tres cuadros ── */
+  .zona { margin: clamp(30px, 3.4vw, 46px) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 26px); }
+  .zona > div { border-top: 1px solid var(--linea); padding-top: 16px; }
+  .zona svg { display: block; width: 100%; height: auto; color: var(--hueso-3); background: var(--tinta-2); }
+  .zona .rotulo { display: block; margin-top: 12px; }
+  .zona p { margin: 6px 0 0; font-size: 0.875rem; line-height: 1.55; color: var(--hueso-2); }
+  .zona figcaption { grid-column: 1 / -1; font-size: 0.8125rem; color: var(--hueso-4); }
+  @media (max-width: 760px) { .zona { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -164,51 +199,39 @@
   </div>
 </section>
 
-<!-- ══════════ LOS MÓDULOS ══════════ -->
-<section class="seccion" id="modulos">
+<!-- ══════════ CÓMO FUNCIONA — ISLA DE PAPEL ══════════ -->
+<section class="seccion papel" id="modulos">
   <div class="wrap">
     <div class="cabeza">
       <span class="pleca"></span>
-      <h2>Lo que se construye.</h2>
-      <p>Seis módulos sobre una misma base de datos, en el orden en que más ayudan. Por eso el asistente puede saber todo lo que pasa: no consulta seis herramientas, consulta un solo expediente.</p>
+      <h2>Cómo funciona.</h2>
+      <p>Un flujo de trabajo arriba y un solo expediente abajo. Cada paso guarda lo que pasó, y el asistente trabaja sobre ese mismo registro.</p>
     </div>
-    <div class="plancha">
-      <article class="renglon">
-        <span class="buril" aria-hidden="true"></span>
-        <div><span class="marco">Módulo</span><h3>Estudio de renders</h3></div>
-        <div><p>Renders desde planos existentes y edición por zona: se marca la pieza a cambiar y solo esa se modifica. Cada render y cada ajuste quedan guardados como versiones, con su historial.</p></div>
-        <div class="ver">Fase 1</div>
-      </article>
-      <article class="renglon">
-        <span class="buril" aria-hidden="true"></span>
-        <div><span class="marco">Módulo</span><h3>Catálogo y reglas de fabricación</h3></div>
-        <div><p>Los catálogos de materiales, acabados y texturas digitalizados, y las reglas de lo que el taller sí produce. Alimentan los renders y se comparten por liga con el taller para evitar errores de producción.</p></div>
-        <div class="ver">Fase 1</div>
-      </article>
-      <article class="renglon">
-        <span class="buril" aria-hidden="true"></span>
-        <div><span class="marco">Módulo</span><h3>CRM por etapas</h3></div>
-        <div><p>Cada prospecto en su etapa, del primer contacto a la entrega, con su expediente: conversaciones, archivos, versiones de renders, tareas, recordatorios y comunicación interna entre usuarios.</p></div>
-        <div class="ver">Fase 2</div>
-      </article>
-      <article class="renglon">
-        <span class="buril" aria-hidden="true"></span>
-        <div><span class="marco">Módulo</span><h3>Tablero</h3></div>
-        <div><p>Clientes por etapa y por categoría, con acceso directo a cada expediente. Lo que está en diseño, en producción, en obra y por cobrar, de un vistazo.</p></div>
-        <div class="ver">Fase 2</div>
-      </article>
-      <article class="renglon">
-        <span class="buril" aria-hidden="true"></span>
-        <div><span class="marco">Módulo</span><h3>Cerebro y asistente</h3></div>
-        <div><p>El registro de cada oportunidad, indexado para que un modelo de IA lo conozca. Conversacional y desde cualquier dispositivo: responde, edita y acciona dentro del sistema. Incluye cotizaciones con autorización, pendientes y directorio de proveedores.</p></div>
-        <div class="ver">Fase 3</div>
-      </article>
-      <article class="renglon">
-        <span class="buril" aria-hidden="true"></span>
-        <div><span class="marco">Módulo</span><h3>Obra y entregas</h3></div>
-        <div><p>Herramientas sencillas para documentar avances, ajustes y entregas, y generar la estimación semanal en Excel. Si la constructora exige su propia aplicación para las fotos, la conexión depende de que esa aplicación lo permita; lo confirmamos en la Fase 0.</p></div>
-        <div class="ver">Fase 3</div>
-      </article>
+    <div class="mapa">
+      <div class="mapa-capa">
+        <div><span class="rotulo">Capa de IA · Fase 3</span><h3>Asistente</h3></div>
+        <p>Se le pregunta o se le pide desde el teléfono: qué acabado aprobó una clienta, qué cotizaciones faltan, que arme el reporte del martes.</p>
+      </div>
+      <div class="mapa-enlace"><span class="fl">↓</span>Consulta y acciona sobre el flujo</div>
+      <ol class="flujo">
+        <li><span class="fase">FASE 1</span><h4>Entrada</h4><p>Planos del constructor o del arquitecto, mensajes y notas de voz.</p></li>
+        <li><span class="fase">FASE 1</span><h4>Validación</h4><p>Se revisa contra lo que el taller sí fabrica. La IA pregunta lo que falta.</p></li>
+        <li class="clave"><span class="fase">FASE 1</span><h4>Render y ajustes</h4><p>Se genera el render y se edita solo la zona marcada.</p></li>
+        <li><span class="fase">FASE 2</span><h4>Aprobación</h4><p>Una sola versión vigente y la cotización, enviada con autorización.</p></li>
+        <li><span class="fase">FASE 3</span><h4>Producción y obra</h4><p>Ficha de acabados al taller y estimación semanal a la constructora.</p></li>
+      </ol>
+      <div class="mapa-enlace"><span class="fl">↓</span>Todo queda guardado en</div>
+      <div class="mapa-capa mapa-capa--base">
+        <div><span class="rotulo">Base · un solo registro</span><h3>Expediente de cada cliente</h3></div>
+        <ul class="piezas">
+          <li>Catálogo de acabados</li><li>Versiones de render</li><li>Conversaciones y archivos</li><li>Tareas y recordatorios</li><li>Tablero por etapa</li>
+        </ul>
+      </div>
+      <div class="leyenda">
+        <span><b>Fase 1</b>Estudio de renders</span>
+        <span><b>Fase 2</b>Seguimiento comercial</span>
+        <span><b>Fase 3</b>Asistente y obra</span>
+      </div>
     </div>
   </div>
 </section>
@@ -223,15 +246,16 @@
       </div>
       <div>
         <p class="entrada">Ningún modelo de IA, por sí solo, garantiza que al cambiar una pieza no se mueva lo demás. Por eso el sistema no le deja esa tarea al modelo: la IA solo trabaja sobre la zona marcada, y el sistema reintegra esa zona sobre el render original.</p>
-        <ul class="lista" style="margin-top:22px">
-          <li>Lo que está fuera de la zona marcada se conserva intacto.</li>
-          <li>El acabado se toma del catálogo como imagen de referencia, no como descripción.</li>
-          <li>Si un ajuste no convence, se regresa a la versión anterior sin perder nada.</li>
-          <li>Trabaja con modelos de edición de imagen de última generación, intercambiables: si sale uno mejor, se cambia sin rehacer el sistema.</li>
-        </ul>
+        <p style="margin-top:18px">Si un ajuste no convence, se regresa a la versión anterior sin perder nada. Y como los modelos de IA son intercambiables, si sale uno mejor se cambia sin rehacer el sistema.</p>
         <p style="margin-top:18px">En la Fase 0 comparamos los motores disponibles con planos suyos: qué tan fiel sale el render, qué tan precisa es la edición y cuánto cuesta cada imagen.</p>
       </div>
     </div>
+    <figure class="zona" aria-label="Cómo funciona la edición por zona">
+      <div><svg viewBox="0 0 240 160" role="img" aria-label="Elevación esquemática de una cocina"><g fill="none" stroke="currentColor" stroke-width="1.2"><rect x="22" y="18" width="196" height="40"/><line x1="71" y1="18" x2="71" y2="58"/><line x1="120" y1="18" x2="120" y2="58"/><line x1="169" y1="18" x2="169" y2="58"/><line x1="64" y1="46" x2="64" y2="52"/><line x1="78" y1="46" x2="78" y2="52"/><line x1="113" y1="46" x2="113" y2="52"/><line x1="127" y1="46" x2="127" y2="52"/><line x1="162" y1="46" x2="162" y2="52"/><line x1="176" y1="46" x2="176" y2="52"/><path d="M104 58 L100 72 L140 72 L136 58"/><line x1="22" y1="80" x2="218" y2="80" stroke-opacity="0.35"/><line x1="22" y1="88" x2="218" y2="88" stroke-opacity="0.35"/><rect x="22" y="104" width="196" height="44"/><line x1="71" y1="104" x2="71" y2="148"/><line x1="120" y1="104" x2="120" y2="148"/><line x1="169" y1="104" x2="169" y2="148"/><line x1="40" y1="112" x2="54" y2="112"/><line x1="89" y1="112" x2="103" y2="112"/><line x1="138" y1="112" x2="152" y2="112"/><line x1="187" y1="112" x2="201" y2="112"/><line x1="10" y1="152" x2="230" y2="152"/></g><rect x="16" y="95" width="208" height="9" fill="var(--hueso-4)" fill-opacity="0.35" stroke="currentColor" stroke-width="1.2"/></svg><span class="rotulo">1 · Render aprobado</span><p>La clienta pide cambiar solo la cubierta.</p></div>
+      <div><svg viewBox="0 0 240 160" role="img" aria-label="Elevación esquemática de una cocina"><g fill="none" stroke="currentColor" stroke-width="1.2"><rect x="22" y="18" width="196" height="40"/><line x1="71" y1="18" x2="71" y2="58"/><line x1="120" y1="18" x2="120" y2="58"/><line x1="169" y1="18" x2="169" y2="58"/><line x1="64" y1="46" x2="64" y2="52"/><line x1="78" y1="46" x2="78" y2="52"/><line x1="113" y1="46" x2="113" y2="52"/><line x1="127" y1="46" x2="127" y2="52"/><line x1="162" y1="46" x2="162" y2="52"/><line x1="176" y1="46" x2="176" y2="52"/><path d="M104 58 L100 72 L140 72 L136 58"/><line x1="22" y1="80" x2="218" y2="80" stroke-opacity="0.35"/><line x1="22" y1="88" x2="218" y2="88" stroke-opacity="0.35"/><rect x="22" y="104" width="196" height="44"/><line x1="71" y1="104" x2="71" y2="148"/><line x1="120" y1="104" x2="120" y2="148"/><line x1="169" y1="104" x2="169" y2="148"/><line x1="40" y1="112" x2="54" y2="112"/><line x1="89" y1="112" x2="103" y2="112"/><line x1="138" y1="112" x2="152" y2="112"/><line x1="187" y1="112" x2="201" y2="112"/><line x1="10" y1="152" x2="230" y2="152"/></g><rect x="16" y="95" width="208" height="9" fill="var(--hueso-4)" fill-opacity="0.35" stroke="currentColor" stroke-width="1.2"/><rect x="11" y="90" width="218" height="19" fill="none" stroke="var(--hueso)" stroke-width="1.4" stroke-dasharray="5 4"/><text x="229" y="86" text-anchor="end" font-size="9" font-weight="600" letter-spacing="1.5" fill="var(--hueso)">ZONA MARCADA</text></svg><span class="rotulo">2 · Se marca la zona</span><p>La IA trabaja únicamente dentro de lo marcado, con el acabado tomado del catálogo.</p></div>
+      <div><svg viewBox="0 0 240 160" role="img" aria-label="Elevación esquemática de una cocina"><defs><pattern id="veta" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="6" height="6" fill="var(--hueso)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--tinta)" stroke-width="1.6"/></pattern></defs><g fill="none" stroke="currentColor" stroke-width="1.2"><rect x="22" y="18" width="196" height="40"/><line x1="71" y1="18" x2="71" y2="58"/><line x1="120" y1="18" x2="120" y2="58"/><line x1="169" y1="18" x2="169" y2="58"/><line x1="64" y1="46" x2="64" y2="52"/><line x1="78" y1="46" x2="78" y2="52"/><line x1="113" y1="46" x2="113" y2="52"/><line x1="127" y1="46" x2="127" y2="52"/><line x1="162" y1="46" x2="162" y2="52"/><line x1="176" y1="46" x2="176" y2="52"/><path d="M104 58 L100 72 L140 72 L136 58"/><line x1="22" y1="80" x2="218" y2="80" stroke-opacity="0.35"/><line x1="22" y1="88" x2="218" y2="88" stroke-opacity="0.35"/><rect x="22" y="104" width="196" height="44"/><line x1="71" y1="104" x2="71" y2="148"/><line x1="120" y1="104" x2="120" y2="148"/><line x1="169" y1="104" x2="169" y2="148"/><line x1="40" y1="112" x2="54" y2="112"/><line x1="89" y1="112" x2="103" y2="112"/><line x1="138" y1="112" x2="152" y2="112"/><line x1="187" y1="112" x2="201" y2="112"/><line x1="10" y1="152" x2="230" y2="152"/></g><rect x="16" y="95" width="208" height="9" fill="url(#veta)" stroke="var(--hueso)" stroke-width="1.2"/></svg><span class="rotulo">3 · Nueva versión</span><p>Cambió la cubierta. Alacenas, gabinetes y jaladeras quedan idénticos, píxel por píxel.</p></div>
+      <figcaption>Esquema ilustrativo del proceso.</figcaption>
+    </figure>
     <div class="esquemas">
       <div>
         <span class="rotulo">Consumo</span>
@@ -253,8 +277,8 @@
   <div class="wrap">
     <div class="cabeza">
       <span class="pleca"></span>
-      <h2>Por fases, para usarlo pronto.</h2>
-      <p>Empezamos por lo más urgente: los renders. Se usan con clientas reales desde la Fase 1, y lo que aprendamos ahí afina el seguimiento comercial y el asistente.</p>
+      <h2>Cómo lo construimos.</h2>
+      <p>El sistema se entrega por etapas para que lo usen pronto: empezamos por lo más urgente, los renders, y lo que aprendamos con clientas reales afina el seguimiento comercial y el asistente.</p>
     </div>
     <div class="pasos">
       <div class="paso">
@@ -299,7 +323,7 @@
     <div class="cabeza">
       <span class="pleca"></span>
       <h2>Inversión.</h2>
-      <p>Todo el desarrollo es un solo pago y el sistema queda como suyo. La operación mensual lo mantiene en línea y lo sigue mejorando.</p>
+      <p>Se cotiza el sistema completo, en un solo pago, y queda como suyo. Las fases son el orden en que lo construimos y se lo entregamos, no se cobran por separado.</p>
     </div>
     <div class="tabla">
       <div class="tfila cab">
@@ -307,20 +331,14 @@
       </div>
       <div class="tfila">
         <span class="buril" aria-hidden="true"></span>
-        <div class="tfase tcol" data-l="Concepto">Fase 0<span class="fnota">Levantamiento</span></div>
-        <p class="tcol" data-l="Qué incluye">Mapeo del proceso con proyectos reales, definición funcional, comparativo de motores de render con costo por imagen y alcance cerrado del sistema.</p>
-        <div class="tprecio tcol" data-l="Inversión">Sin costo<span class="tper">incluida en el desarrollo</span></div>
-      </div>
-      <div class="tfila">
-        <span class="buril" aria-hidden="true"></span>
-        <div class="tfase tcol" data-l="Concepto">Desarrollo<span class="fnota">Fases 1, 2 y 3</span></div>
-        <p class="tcol" data-l="Qué incluye">Estudio de renders con edición por zona, catálogo de acabados y reglas de fabricación; CRM por etapas con expediente, versiones, tareas, recordatorios y tablero; cerebro indexado, asistente conversacional y módulo de obra y entregas. Capacitación del equipo.</p>
+        <div class="tfase tcol" data-l="Concepto">Sistema completo<span class="fnota">Desarrollo</span></div>
+        <p class="tcol" data-l="Qué incluye">Levantamiento y definición; estudio de renders con edición por zona, catálogo de acabados y reglas de fabricación; CRM por etapas con expediente, versiones, tareas, recordatorios y tablero; cerebro indexado, asistente conversacional y módulo de obra y entregas. Capacitación del equipo.</p>
         <div class="tprecio tcol" data-l="Inversión">$40,000<span class="tper">MXN + IVA · único</span></div>
       </div>
       <div class="tfila total">
         <span class="buril" aria-hidden="true"></span>
-        <div class="tfase tcol" data-l="Concepto">Operación</div>
-        <p class="tcol" data-l="Qué incluye">Hospedaje, respaldos, soporte a usuarios y mejoras continuas. Arranca cuando la Fase 1 entra en uso.</p>
+        <div class="tfase tcol" data-l="Concepto">Operación<span class="fnota">Iguala mensual</span></div>
+        <p class="tcol" data-l="Qué incluye">Hospedaje, respaldos, soporte a usuarios y mejoras continuas. Arranca cuando el estudio de renders entra en uso.</p>
         <div class="tprecio tcol" data-l="Inversión">$6,000<span class="tper">MXN + IVA · mensual</span></div>
       </div>
     </div>
@@ -354,25 +372,10 @@
     <div class="cierre">
       <span class="buril buril--iris" aria-hidden="true"></span>
       <h2>Empecemos por un proyecto terminado.</h2>
-      <p>Con la propuesta aprobada agendamos la primera sesión de levantamiento esa misma semana. Escríbele a Pao o déjanos tus datos.</p>
+      <p>Con la propuesta aprobada agendamos la primera sesión de levantamiento esa misma semana. Escríbele a Pao por WhatsApp y lo arrancamos.</p>
       <div class="acciones" style="margin-top:28px">
         <a class="boton" href="https://wa.me/5213318046916?text=Hola%20Pao%2C%20revis%C3%A9%20la%20propuesta%20de%20Sentido%20para%20el%20sistema%20de%20proyectos%20con%20IA%20y%20me%20gustar%C3%ADa%20platicar." target="_blank" rel="noopener">Escríbele a Pao por WhatsApp <span class="fl">→</span></a>
       </div>
-      <form class="forma" id="lead-form" style="margin-top:32px" action="/api/lead" method="POST" novalidate>
-        <input type="hidden" name="Propuesta" value="sistema-lily" />
-        <div class="rej-forma">
-          <div class="campo"><label class="etiq" for="nombre">Nombre <span class="req">*</span></label><input class="ent" id="nombre" name="nombre" type="text" required /></div>
-          <div class="campo"><label class="etiq" for="empresa">Empresa</label><input class="ent" id="empresa" name="empresa" type="text" /></div>
-          <div class="campo"><label class="etiq" for="correo">Correo <span class="req">*</span></label><input class="ent" id="correo" name="correo" type="email" required /></div>
-          <div class="campo"><label class="etiq" for="tel">WhatsApp</label><input class="ent" id="tel" name="telefono" type="tel" /></div>
-          <div class="campo ancho"><label class="etiq" for="msg">¿Algo que debamos saber antes del levantamiento?</label><textarea class="area" id="msg" name="mensaje"></textarea></div>
-        </div>
-        <div class="pie-forma">
-          <p class="chico apagado">También puedes escribirle directo a Pao por <a class="enlace-txt" href="https://wa.me/5213318046916" target="_blank" rel="noopener">WhatsApp</a>.</p>
-          <button class="boton" type="submit">Enviar <span class="fl">→</span></button>
-        </div>
-        <p class="chico" id="lead-estado" role="status" aria-live="polite" style="margin-top:16px"></p>
-      </form>
     </div>
   </div>
 </section>
@@ -388,7 +391,7 @@
       </div>
       <div class="pie-col">
         <span class="rotulo">Propuesta</span>
-        <ul><li><a href="#contexto">Contexto</a></li><li><a href="#modulos">Módulos</a></li><li><a href="#fases">Fases</a></li><li><a href="#inversion">Inversión</a></li></ul>
+        <ul><li><a href="#contexto">Contexto</a></li><li><a href="#modulos">Cómo funciona</a></li><li><a href="#fases">Fases</a></li><li><a href="#inversion">Inversión</a></li></ul>
       </div>
       <div class="pie-col">
         <span class="rotulo">Contacto</span>
@@ -406,38 +409,6 @@
   </div>
 </footer>
 
-<script>
-  (function () {
-    var f = document.getElementById('lead-form');
-    var st = document.getElementById('lead-estado');
-    if (!f) return;
-    f.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!f.nombre.value.trim() || !f.correo.value.trim() || !f.correo.checkValidity()) {
-        st.textContent = 'Escribe tu nombre y un correo válido.';
-        return;
-      }
-      var btn = f.querySelector('button[type=submit]');
-      btn.disabled = true;
-      st.textContent = 'Enviando…';
-      var payload = {
-        Nombre: f.nombre.value.trim(),
-        Empresa: f.empresa.value.trim(),
-        Email: f.correo.value.trim(),
-        WhatsApp: f.telefono.value.trim(),
-        Contexto: f.mensaje.value.trim(),
-        Propuesta: f.Propuesta.value,
-        'Necesita apoyo en': 'Sistema de proyectos con IA',
-        Fuente: 'Propuesta · ' + location.pathname,
-        Enviado: new Date().toLocaleString('es-MX')
-      };
-      fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); st.textContent = 'Recibido. Te escribimos pronto a ' + payload.Email + '.'; f.reset(); })
-        .catch(function () { st.textContent = 'No se pudo enviar. Escríbele a Pao por WhatsApp.'; })
-        .then(function () { btn.disabled = false; });
-    });
-  })();
-</script>
 
 </body>
 </html>
