@@ -639,6 +639,26 @@
   .b-med { margin-top: 12px; }
   .dis-manual .cursor, .dis-manual .pista-traza { opacity: 0 !important; }
   @media (max-width: 600px) { .vbar { gap: 10px; } .mini-plano { width: 92px; } .vchip { font-size: 0.6875rem; padding: 5px 7px; } }
+  /* ── Hilo motor → sistema ── */
+  .zona-rot { display: block; margin-top: clamp(28px, 4vw, 44px); }
+  .zona-rot + .zona { margin-top: 12px; }
+  .puente { display: flex; align-items: center; justify-content: space-between; gap: 18px 28px; flex-wrap: wrap; margin-top: clamp(28px, 4vw, 40px); padding: 18px 22px; border: 1px solid rgba(255, 255, 255, 0.16); color: inherit; text-decoration: none; transition: border-color 0.25s, background 0.25s; }
+  .puente span { max-width: 56ch; opacity: 0.8; }
+  .puente b { font-weight: 600; color: #FFC400; white-space: nowrap; }
+  .puente:hover { border-color: #FFC400; background: rgba(255, 196, 0, 0.06); }
+  .demo-guia { list-style: none; margin: 0 0 clamp(22px, 3vw, 32px); padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid rgba(20, 19, 15, 0.14); }
+  .demo-guia li { display: flex; gap: 12px; padding: 16px 18px 4px 0; font-size: 0.875rem; line-height: 1.5; color: #4A453C; }
+  .demo-guia li + li { padding-left: 18px; border-left: 1px solid rgba(20, 19, 15, 0.14); }
+  .demo-guia b { flex: 0 0 auto; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #FFC400; color: #14130F; font-size: 0.75rem; }
+  .demo-guia strong { display: block; color: #14130F; margin-bottom: 4px; }
+  @media (max-width: 900px) {
+    .demo-guia { grid-template-columns: 1fr 1fr; }
+    .demo-guia li:nth-child(3) { padding-left: 0; border-left: none; }
+  }
+  @media (max-width: 560px) {
+    .demo-guia { grid-template-columns: 1fr; }
+    .demo-guia li, .demo-guia li + li { padding: 12px 0; border-left: none; border-bottom: 1px solid rgba(20, 19, 15, 0.1); }
+  }
   /* ── Demostración: cómo se crea una vista ── */
   .nv { --a-bg: #FFFFFF; --a-bg2: #F6F3EC; --a-ln: #E3DCCD; --a-tx: #14130F; --a-mu: #6D675C; --a-mk: #FFC400;
     margin-top: clamp(22px, 3vw, 32px); background: var(--a-bg); color: var(--a-tx); border: 1px solid var(--a-ln); box-shadow: 0 30px 60px -30px rgba(40, 32, 20, 0.35); font-size: 0.8125rem; }
@@ -919,7 +939,7 @@
     <div class="cols cols-fija">
       <div class="cabeza" style="margin-bottom:0">
         <span class="pleca"></span>
-        <h2>El motor de renders y lo que consume.</h2>
+        <h2>Cómo trabaja el motor de renders, y lo que cuesta.</h2>
       </div>
       <div>
         <p class="entrada">Ningún modelo de IA, por sí solo, garantiza que al cambiar una pieza no se mueva lo demás. Por eso el sistema no le deja esa tarea al modelo: la IA solo trabaja sobre la zona marcada, y el sistema reintegra esa zona sobre el render original.</p>
@@ -928,6 +948,7 @@
         <p style="margin-top:18px">En la Fase 0 comparamos los motores disponibles con planos suyos: qué tan fiel sale el render, qué tan precisa es la edición y cuánto cuesta cada imagen.</p>
       </div>
     </div>
+    <span class="rotulo zona-rot">La lógica, en tres pasos</span>
     <figure class="zona" data-anima aria-label="Edición por zona con renders reales">
       <div>
         <div class="lienzo"><img src="/propuestas/sistema-lily/img/render-1-original.webp" alt="Render de cocina con alacenas de encino y gabinetes bajos verde salvia" loading="lazy" width="1400" height="792" /><span class="ref-leyenda">Imagen de referencia · no a escala</span></div>
@@ -971,6 +992,7 @@
       </div>
     </div>
     <p class="tnota">El consumo de IA no es honorario de Sentido y va aparte de la inversión. La Fase 0 deja medido, con sus propios planos, cuánto cuesta una propuesta típica: un render y sus ajustes.</p>
+    <a class="puente" href="#expediente"><span>Hasta aquí, la lógica y el gasto. Ahora, el sistema donde se usa: una demostración de sus herramientas.</span><b>Ver el sistema en acción ↓</b></a>
   </div>
 </section>
 
@@ -979,9 +1001,15 @@
   <div class="wrap">
     <div class="cabeza">
       <span class="pleca"></span>
-      <h2>Así se ve un expediente.</h2>
-      <p>Cada cliente tiene una pantalla con todo su proyecto: la etapa, el render vigente, los ajustes que pidió, la conversación, las tareas y la cotización. Para pedir un ajuste se toca “Nuevo ajuste” y se marca la pieza sobre el render. La IA sugiere contornos; si ninguno es exacto, se parte del más cercano y se corrige a mano: “Quitar área” con un clic sobre lo que sobra y “Brocha” para pintar lo que falta. Al confirmar la zona se escribe qué cambia y se elige el acabado del catálogo.</p>
+      <h2>El sistema, en acción.</h2>
+      <p>Esta es una propuesta de cómo se compondría la pantalla del sistema. Cada cliente es un expediente con todo su proyecto: la etapa, el plano y sus vistas, el render vigente, los ajustes, la conversación, las tareas y la cotización. La maqueta corre sola con datos de ejemplo y demuestra el motor de renders con sus herramientas principales.</p>
     </div>
+    <ol class="demo-guia">
+      <li><b>1</b><span><strong>Ajustes por zona</strong>“Nuevo ajuste”, se traza la pieza y la IA sugiere el contorno. Si no es exacto, se corrige con “Quitar área” y “Brocha”.</span></li>
+      <li><b>2</b><span><strong>Qué cambia en cada zona</strong>Se escribe el ajuste y se elige el acabado del catálogo. Varios ajustes se aplican en una sola versión.</span></li>
+      <li><b>3</b><span><strong>Vistas y medidas</strong>El plano abre cada vista. Una medida se cambia en la ficha y se actualizan las vistas donde aparece la pieza.</span></li>
+      <li><b>4</b><span><strong>Las etapas</strong>Toca una etapa a la izquierda para ver su pantalla: prospecto, aprobación, producción, obra.</span></li>
+    </ol>
     <div class="app" aria-label="Maqueta interactiva del expediente de un cliente">
       <div class="app-barra"><i></i><i></i><i></i><span>Sistema de proyectos · Expedientes</span></div>
       <div class="app-cuerpo">
@@ -1470,7 +1498,7 @@
       </div>
       <div class="pie-col">
         <span class="rotulo">Propuesta</span>
-        <ul><li><a href="#contexto">Contexto</a></li><li><a href="#modulos">Cómo funciona</a></li><li><a href="#expediente">Expediente</a></li><li><a href="#asistente">Asistente</a></li><li><a href="#fases">Fases</a></li><li><a href="#inversion">Inversión</a></li></ul>
+        <ul><li><a href="#contexto">Contexto</a></li><li><a href="#modulos">Cómo funciona</a></li><li><a href="#expediente">El sistema</a></li><li><a href="#asistente">Asistente</a></li><li><a href="#fases">Fases</a></li><li><a href="#inversion">Inversión</a></li></ul>
       </div>
       <div class="pie-col">
         <span class="rotulo">Contacto</span>
