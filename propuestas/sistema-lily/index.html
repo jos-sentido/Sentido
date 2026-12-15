@@ -579,7 +579,49 @@
   .ptabs span.press { color: var(--a-tx); }
   .pan { display: none; }
   .pan.on { display: block; animation: etapa-entra 0.35s var(--ease); }
-  .mfila { display: flex; justify-content: space-between; gap: 10px; padding: 7px 6px; border-bottom: 1px solid var(--a-ln); transition: background 0.3s; }
+  .mfila { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 6px; border-bottom: 1px solid var(--a-ln); transition: background 0.3s; }
+  .m-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .m-uni { font-size: 0.6875rem; color: var(--a-mu); }
+  .mcampo { display: inline-flex; align-items: baseline; gap: 4px; min-width: 74px; justify-content: flex-end; padding: 3px 6px; border: 1px solid transparent; color: var(--a-mu); transition: border-color 0.25s, background 0.25s, box-shadow 0.25s; position: relative; }
+  .mcampo b { color: var(--a-tx); }
+  .mcampo:not(.fijo) { border-color: var(--a-ln); background: #fff; }
+  .mcampo.edita { border-color: var(--a-tx); box-shadow: 0 0 0 3px rgba(255, 196, 0, 0.45); }
+  .mval.sel { background: #B9D4F5; }
+  .mant { color: var(--a-mu); font-weight: 400; font-size: 0.75rem; opacity: 0; transition: opacity 0.3s; }
+  .mant.ve { opacity: 1; }
+  .m-enter { position: absolute; right: -8px; top: -10px; padding: 1px 5px; background: var(--a-tx); color: #fff; font-size: 0.625rem; opacity: 0; transform: translateY(4px); transition: opacity 0.2s, transform 0.2s; }
+  .m-enter.ve { opacity: 1; transform: none; }
+  .alzado { margin: 10px 0 6px; }
+  .alz-run { display: flex; height: 46px; border: 1px solid var(--a-tx); background: #EFE9DD; }
+  .alz-run > span { flex: var(--w) 1 0; min-width: 0; position: relative; display: flex; align-items: flex-end; justify-content: center; border-right: 1px solid var(--a-tx); transition: background 0.4s; }
+  .alz-run > span:last-child { border-right: none; }
+  .alz-run > span::before { content: ''; position: absolute; left: 50%; top: 7px; width: 34%; height: 2px; transform: translateX(-50%); background: var(--a-tx); }
+  .alz-run .caj::before { display: none; }
+  .alz-run .caj i { position: absolute; left: 0; right: 0; height: 1px; background: var(--a-tx); }
+  .alz-run .caj i:nth-child(1) { top: 33%; } .alz-run .caj i:nth-child(2) { top: 66%; } .alz-run .caj i:nth-child(3) { display: none; }
+  .alz-run .hor { background: #CFCAC0; }
+  .alz-run .hor::before { width: 70%; top: 10px; }
+  .alz-run em { font-style: normal; font-size: 0.625rem; font-weight: 700; margin-bottom: 3px; padding: 0 3px; background: rgba(255, 255, 255, 0.85); }
+  .alz-run .on { background: #FFE27A; }
+  .alz-cota { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 0.625rem; color: var(--a-mu); }
+  .alz-cota i { flex: 1; height: 1px; background: var(--a-mu); }
+  .alz-cota b { font-weight: 600; }
+  .marcas .cota-r { opacity: 0; transition: opacity 0.4s; }
+  .marcas .cota-r.ve { opacity: 1; }
+  .cr-l { stroke: #FFC400; stroke-width: 3; fill: none; vector-effect: non-scaling-stroke; transition: d 0.9s cubic-bezier(.45,0,.2,1); }
+  .cr-bg { fill: rgba(10, 10, 10, 0.86); transition: x 0.9s cubic-bezier(.45,0,.2,1), width 0.4s; }
+  .cr-t { fill: #FFC400; font-size: 19px; font-weight: 700; text-anchor: middle; transition: x 0.9s cubic-bezier(.45,0,.2,1); }
+  .genmed { display: none; }
+  .js-traza .genmed { display: block; position: absolute; left: 50%; top: 50%; z-index: 4; width: min(320px, 86%); transform: translate(-50%, -50%); padding: 12px 14px; background: rgba(10, 10, 10, 0.9); color: #F1EADC; font-size: 0.6875rem; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+  .js-traza .genmed.ve { opacity: 1; }
+  .genmed .p-tit { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.75rem; }
+  .gm-fila { display: grid; grid-template-columns: 96px 1fr 14px; align-items: center; gap: 8px; margin-top: 6px; }
+  .gm-fila i { height: 4px; background: rgba(255, 255, 255, 0.15); }
+  .gm-fila u { display: block; height: 100%; width: 0; background: #FFC400; }
+  .gm-fila b { color: #FFC400; }
+  .genmed .p-nota { display: block; margin-top: 9px; color: rgba(241, 234, 220, 0.7); font-size: 0.625rem; }
+  .app-lienzo .vimg.barre { opacity: 1; clip-path: inset(0 100% 0 0); transition: clip-path 1.2s cubic-bezier(.45,0,.2,1); }
+  .app-lienzo .vimg.barre.ve { clip-path: inset(0 0 0 0); }
   .mfila:first-of-type { margin-top: 8px; }
   .mfila > span { color: var(--a-mu); }
   .mfila b { font-weight: 700; }
@@ -597,6 +639,71 @@
   .b-med { margin-top: 12px; }
   .dis-manual .cursor, .dis-manual .pista-traza { opacity: 0 !important; }
   @media (max-width: 600px) { .vbar { gap: 10px; } .mini-plano { width: 92px; } .vchip { font-size: 0.6875rem; padding: 5px 7px; } }
+  /* ── Demostración: cómo se crea una vista ── */
+  .nv { --a-bg: #FFFFFF; --a-bg2: #F6F3EC; --a-ln: #E3DCCD; --a-tx: #14130F; --a-mu: #6D675C; --a-mk: #FFC400;
+    margin-top: clamp(22px, 3vw, 32px); background: var(--a-bg); color: var(--a-tx); border: 1px solid var(--a-ln); box-shadow: 0 30px 60px -30px rgba(40, 32, 20, 0.35); font-size: 0.8125rem; }
+  .nv .app-tit { display: block; font-size: 0.625rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--a-mu); }
+  .nv-pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--a-ln); background: var(--a-bg2); }
+  .nv-pasos li { display: flex; align-items: center; gap: 9px; padding: 12px 16px; color: var(--a-mu); transition: color 0.3s, background 0.3s; }
+  .nv-pasos li + li { border-left: 1px solid var(--a-ln); }
+  .nv-pasos b { flex: 0 0 auto; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--a-ln); font-size: 0.6875rem; transition: background 0.3s, border-color 0.3s; }
+  .nv-pasos li.on { color: var(--a-tx); background: #fff; font-weight: 600; }
+  .nv-pasos li.on b { background: var(--a-mk); border-color: var(--a-mk); }
+  .nv-pasos li.hecho b { background: var(--a-tx); border-color: var(--a-tx); color: #fff; }
+  .nv-cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .nv-plano { position: relative; padding: 14px 16px; border-right: 1px solid var(--a-ln); background: var(--a-bg2); }
+  .nv-barra { display: flex; justify-content: space-between; font-size: 0.6875rem; color: var(--a-mu); }
+  .nv-plano svg { display: block; width: 100%; height: auto; margin-top: 8px; }
+  .nv-muro { fill: none; stroke: var(--a-tx); stroke-width: 6; }
+  .nv-ventana { fill: #DCE7EE; stroke: var(--a-tx); stroke-width: 1; }
+  .nv-mueble rect, .nv-mueble path { fill: #EFE9DD; stroke: var(--a-tx); stroke-width: 1.2; }
+  .nv-sec { fill: rgba(255, 196, 0, 0.06); stroke: #D9A600; stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s var(--ease), fill 0.4s; }
+  .nv-sec.ve { stroke-dashoffset: 0; }
+  .nv-sec.on { fill: rgba(255, 196, 0, 0.2); }
+  .nv-st { font-size: 13px; font-weight: 600; fill: var(--a-tx); opacity: 0; transition: opacity 0.4s; }
+  .nv-st.ve { opacity: 1; }
+  .nv-cam-vieja circle { fill: var(--a-mu); }
+  .nv-cam-vieja text, .nv-cam text { font-size: 12px; font-weight: 700; fill: #fff; text-anchor: middle; }
+  .nv-cam { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0.3); transition: opacity 0.3s, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .nv-cam.ve { opacity: 1; transform: none; }
+  .nv-cam circle { fill: var(--a-mk); stroke: var(--a-tx); stroke-width: 2; }
+  .nv-cam text { fill: var(--a-tx); }
+  .nv-cono { fill: rgba(255, 196, 0, 0.4); stroke: #D9A600; stroke-width: 1.5; transform-box: view-box; transform-origin: 310px 222px; transform: scaleY(0); }
+  .nv-mira { font-size: 12px; fill: var(--a-mu); opacity: 0; transition: opacity 0.4s; }
+  .nv-mira.ve { opacity: 1; }
+  .nv-cursor { position: absolute; left: 0; top: 0; width: 26px; height: 26px; margin: -13px 0 0 -13px; opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 2; }
+  .nv-cursor.ve { opacity: 1; }
+  .nv-cursor svg { width: 100%; height: 100%; fill: none; stroke: var(--a-tx); stroke-width: 1.6; filter: drop-shadow(0 0 2px #fff); }
+  .nv-cursor.press svg { transform: scale(0.8); }
+  .nv-panel { padding: 14px 16px; min-width: 0; }
+  .nv-refs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .nv-ref { display: flex; align-items: center; gap: 8px; padding: 6px; border: 1px solid var(--a-ln); opacity: 0.25; transition: opacity 0.4s, border-color 0.4s; }
+  .nv-ref.ve { opacity: 1; border-color: var(--a-tx); }
+  .nv-ref img, .nv-ref svg { flex: 0 0 auto; width: 54px; height: 36px; object-fit: cover; }
+  .nv-ref svg rect { fill: #EFE9DD; stroke: var(--a-tx); stroke-width: 1; }
+  .nv-ref span { font-size: 0.6875rem; color: var(--a-mu); line-height: 1.35; }
+  .nv-ref b { display: block; color: var(--a-tx); font-weight: 600; }
+  .nv-gen { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 0.6875rem; color: var(--a-mu); opacity: 0; transition: opacity 0.3s; }
+  .nv-gen.ve { opacity: 1; }
+  .nv-gen i { flex: 1; height: 4px; background: var(--a-ln); }
+  .nv-gen u { display: block; height: 100%; width: 0; background: var(--a-mk); }
+  .nv-res { position: relative; margin-top: 10px; aspect-ratio: 1400 / 788; overflow: hidden; background: #E9E4D9; }
+  .nv-vacio { position: absolute; inset: 0; display: grid; place-items: center; color: var(--a-mu); font-size: 0.75rem; border: 1px dashed #C9BFAE; }
+  .nv-res img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.9s var(--ease); }
+  .nv-res img.ve { opacity: 1; }
+  .nv-et { position: absolute; left: 8px; top: 8px; padding: 4px 8px; background: rgba(10, 10, 10, 0.86); color: #FFC400; font-size: 0.6875rem; font-weight: 600; opacity: 0; transition: opacity 0.4s; }
+  .nv-et.ve { opacity: 1; }
+  .nv-nota { margin: 10px 0 0; font-size: 0.75rem; color: var(--a-mu); line-height: 1.5; }
+  html:not(.mo) .nv-sec { stroke-dashoffset: 0; } html:not(.mo) .nv-st, html:not(.mo) .nv-cam, html:not(.mo) .nv-mira, html:not(.mo) .nv-et, html:not(.mo) .nv-res img { opacity: 1; transform: none; }
+  html:not(.mo) .nv-cono { transform: none; } html:not(.mo) .nv-ref { opacity: 1; }
+  @media (max-width: 900px) {
+    .nv-cuerpo { grid-template-columns: 1fr; }
+    .nv-plano { border-right: none; border-bottom: 1px solid var(--a-ln); }
+    .nv-pasos { grid-template-columns: 1fr; }
+    .nv-pasos li + li { border-left: none; border-top: 1px solid var(--a-ln); }
+    .nv-pasos li { padding: 9px 14px; }
+  }
+  @media (max-width: 600px) { .nv-refs { grid-template-columns: 1fr; } }
   /* ── Notas de voz ── */
   .voz { margin-top: clamp(48px, 6vw, 80px); }
   .voz-tit { margin: 10px 0 0; max-width: 30ch; font-size: clamp(1.375rem, 2.4vw, 2rem); }
@@ -957,6 +1064,7 @@
                     <g class="z" data-z="2"><rect class="bosquejo" x="54" y="370" width="1144" height="56"/><g class="final"><path class="area" d="M66 384 H1188 V414 H66 Z"/><path class="borde" d="M66 384 H1188 V414 H66 Z"/></g></g>
                     <path class="previa" d=""/>
                     <g class="zmed"><path class="area" d="M419 414 H824 V603 H419 Z"/><path class="borde" d="M419 414 H824 V603 H419 Z"/></g>
+                    <g class="cota-r"><path class="cr-l" d="M617 648 H824 M617 636 V660 M824 636 V660"/><rect class="cr-bg" x="660" y="620" width="122" height="30" rx="3"/><text class="cr-t" x="720" y="642">60 cm</text></g>
                     <path class="quita" d="M819 414 H1020 V603 H819 Z"/>
                     <line class="trazo-brocha" x1="72" y1="616" x2="72" y2="616"/>
                   </svg>
@@ -965,6 +1073,10 @@
                   <span class="confirma"><span class="si">✓ Confirmar zona</span><span>Ajustar</span></span>
                   <div class="proceso" aria-hidden="true"><span class="p-tit">Aplicando ajustes</span><ol><li><b>1</b>Gabinetes bajos<i></i></li><li><b>2</b>Jaladeras de alacenas<i></i></li><li><b>3</b>Cubierta<i></i></li></ol><span class="p-nota">Cada zona se edita por separado y se reintegra sobre el render</span></div>
                   <span class="listo" aria-hidden="true"></span>
+                  <div class="genmed" aria-hidden="true"><span class="p-tit">Generando vistas con la nueva medida</span>
+                    <div class="gm-fila" data-g="1"><span>Vista 1 · Frente</span><i><u></u></i><b></b></div>
+                    <div class="gm-fila" data-g="2"><span>Vista 2 · Lado</span><i><u></u></i><b></b></div>
+                    <span class="p-nota">Solo se editan la cajonera y su vecina · escala: horno de 60 cm</span></div>
                   <span class="pin" data-z="0" style="left:27%;top:76%">1</span>
                   <span class="pin" data-z="1" style="left:50%;top:33%">2</span>
                   <span class="pin" data-z="2" style="left:66%;top:59%">3</span>
@@ -990,12 +1102,18 @@
                 <span class="boton-app">Aplicar <i>3</i> ajuste<u>s</u> →</span>
                 </div>
                 <div class="pan" data-p="med">
-                  <span class="app-tit">Ficha · Sección A · Cocina</span>
-                  <div class="mfila"><span>Mueble bajo, largo total</span><b>360</b></div>
-                  <div class="mfila" data-m="vec"><span>Gabinete de puerta</span><b class="mval">60</b></div>
-                  <div class="mfila" data-m="caj"><span>Cajonera, 3 cajones</span><b class="mval">60</b></div>
-                  <div class="mfila"><span>Columna de horno</span><b>60</b></div>
-                  <p class="maviso">Regla de fabricación: el mueble mide 360, el gabinete de puerta baja a 30.</p>
+                  <div class="m-cab"><span class="app-tit">Ficha · Sección A · Cocina</span><span class="m-uni">Medidas en cm</span></div>
+                  <div class="alzado" aria-hidden="true">
+                    <div class="alz-run">
+                      <span style="--w:60"><em>60</em></span><span style="--w:60"><em>60</em></span><span data-s="vec" style="--w:60"><em>60</em></span><span data-s="caj" class="caj" style="--w:60"><i></i><i></i><i></i><em>60</em></span><span class="hor" style="--w:60"><em>60</em></span><span style="--w:60"><em>60</em></span>
+                    </div>
+                    <div class="alz-cota"><i></i><b>360 cm · largo total</b><i></i></div>
+                  </div>
+                  <div class="mfila"><span>Mueble bajo, largo total</span><span class="mcampo fijo"><b>360</b> cm</span></div>
+                  <div class="mfila" data-m="vec"><span>Gabinete de puerta</span><span class="mcampo"><s class="mant"></s><b class="mval">60</b> cm</span></div>
+                  <div class="mfila" data-m="caj"><span>Cajonera, 3 cajones</span><span class="mcampo"><s class="mant"></s><b class="mval">60</b> cm<span class="m-enter">↵</span></span></div>
+                  <div class="mfila"><span>Columna de horno</span><span class="mcampo fijo"><b>60</b> cm</span></div>
+                  <p class="maviso">Regla de fabricación: el mueble mide 360 cm, así que el gabinete de puerta baja a 30 cm.</p>
                   <div class="mvistas">
                     <span class="app-tit">Vistas donde aparece la pieza</span>
                     <p><i>✓</i>Vista 1 · Frente</p><p><i>✓</i>Vista 2 · Lado</p><p class="no"><i>–</i>Vista 3 · Comedor · no aparece</p>
@@ -1087,6 +1205,47 @@
       <div class="pl-intro">
         <span class="rotulo">El plano como mapa</span>
         <h3>Cada render sabe de qué parte del plano es.</h3>
+      </div>
+      <div class="nv" data-nv aria-label="Demostración: cómo se crea una vista">
+        <ol class="nv-pasos">
+          <li data-p="1"><b>1</b>Se marcan las secciones del plano</li>
+          <li data-p="2"><b>2</b>Se coloca la cámara: un punto y hacia dónde mira</li>
+          <li data-p="3"><b>3</b>Se genera la vista con su referencia</li>
+        </ol>
+        <div class="nv-cuerpo">
+          <div class="nv-plano">
+            <div class="nv-barra"><span class="app-tit">Plano · Depto. 302</span><span>Planta</span></div>
+            <svg viewBox="0 0 600 440" aria-hidden="true">
+              <path class="nv-muro" d="M30 40 H590 V420 H30 Z"/>
+              <rect class="nv-ventana" x="25" y="62" width="10" height="210"/>
+              <g class="nv-mueble"><rect x="80" y="40" width="390" height="46"/><path d="M140 40 V86 M205 40 V86 M270 40 V86 M335 40 V86 M400 40 V86"/><rect x="180" y="394" width="260" height="26"/><rect x="220" y="292" width="180" height="56" rx="2"/></g>
+              <rect class="nv-sec" data-s="A" x="44" y="48" width="462" height="160" rx="4" pathLength="1"/>
+              <rect class="nv-sec" data-s="B" x="44" y="236" width="532" height="172" rx="4" pathLength="1"/>
+              <text class="nv-st" data-s="A" x="58" y="196">A · Cocina</text>
+              <text class="nv-st" data-s="B" x="58" y="396">B · Comedor</text>
+              <g class="nv-cam-vieja"><circle cx="275" cy="176" r="12"/><text x="275" y="181">1</text><circle cx="72" cy="214" r="12"/><text x="72" y="219">2</text></g>
+              <path class="nv-cono" d="M310 222 L236 384 L384 384 Z"/>
+              <g class="nv-cam"><circle cx="310" cy="222" r="14"/><text x="310" y="227">3</text></g>
+              <text class="nv-mira" x="400" y="378">mira hacia la credenza</text>
+            </svg>
+            <span class="nv-cursor" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1 V9 M12 15 V23 M1 12 H9 M15 12 H23"/><circle cx="12" cy="12" r="1.6"/></svg></span>
+          </div>
+          <div class="nv-panel">
+            <span class="app-tit">Nueva vista · Sección B · Comedor</span>
+            <div class="nv-refs">
+              <div class="nv-ref"><img src="/propuestas/sistema-lily/img/render-1-mini.webp" alt="" loading="lazy" width="640" height="362" /><span>Referencia de estilo<b>Vista 1 · Frente · v3 aprobada</b></span></div>
+              <div class="nv-ref"><svg viewBox="0 0 60 40" aria-hidden="true"><rect x="3" y="3" width="54" height="34"/><rect x="18" y="31" width="24" height="5"/><rect x="21" y="16" width="18" height="8"/></svg><span>Plano y ficha<b>Sección B · credenza de 240 cm</b></span></div>
+            </div>
+            <div class="nv-gen"><i><u></u></i><span>Generando la vista…</span></div>
+            <div class="nv-res">
+              <span class="nv-vacio">La vista aparece aquí</span>
+              <img src="/propuestas/sistema-lily/img/vista-comedor.webp" alt="Vista 3 generada: el comedor frente a la cocina" loading="lazy" width="1400" height="788" />
+              <span class="nv-et">Vista 3 · Comedor · v1</span>
+              <span class="ref-leyenda">Imagen de referencia · no a escala</span>
+            </div>
+            <p class="nv-nota">Mismos materiales y luz que la Vista 1, porque se genera tomándola como referencia. Después se confirman sus piezas contra la ficha, como en cualquier vista.</p>
+          </div>
+        </div>
       </div>
       <div class="pl-notas">
         <div><h4>Secciones y vistas</h4><p>Sobre el plano se marcan las secciones (cocina, comedor, vestidor) y en cada una se coloca una cámara por vista: de frente, de lado o hacia el comedor. La primera vista sale del plano y la ficha; las demás toman la vista aprobada como referencia para que materiales y luz coincidan.</p></div>
@@ -1478,15 +1637,24 @@
     ficha.querySelectorAll('.campo').forEach(function (c) { campos[c.dataset.c] = c; });
     var vchips = dis.querySelectorAll('.vchip'), ptabMed = q('.ptabs [data-p="med"]'), ptabs = dis.querySelectorAll('.ptabs span'), pans = dis.querySelectorAll('.pan'),
         zmed = q('.zmed'), mCaj = q('[data-m="caj"]'), mVec = q('[data-m="vec"]'), vCaj = mCaj.querySelector('.mval'), vVec = mVec.querySelector('.mval'),
+        fCaj = mCaj.querySelector('.mcampo'), fVec = mVec.querySelector('.mcampo'), aCaj = mCaj.querySelector('.mant'), aVec = mVec.querySelector('.mant'), mEnter = mCaj.querySelector('.m-enter'),
+        sCaj = q('.alz-run [data-s="caj"]'), sVec = q('.alz-run [data-s="vec"]'),
+        cotaR = q('.cota-r'), crL = q('.cr-l'), crBg = q('.cr-bg'), crT = q('.cr-t'), genmed = q('.genmed'), gFilas = dis.querySelectorAll('.gm-fila'), v1b = q('.vimg[data-img="1b"]'),
         maviso = q('.maviso'), mvistas = q('.mvistas'), bMed = q('.b-med'),
         segCaj = q('.mp-seg[data-seg="caj"]'), segVec = q('.mp-seg[data-seg="vec"]'), dCaj = q('.mp-dcaj');
     function panel(p) { ptabs.forEach(function (x) { x.classList.toggle('on', x.dataset.p === p); }); pans.forEach(function (x) { x.classList.toggle('on', x.dataset.p === p); }); }
     function miniMedida(nueva) { var xd = nueva ? 240 : 270; segVec.setAttribute('width', xd - 205); segCaj.setAttribute('x', xd); segCaj.setAttribute('width', 335 - xd); dCaj.setAttribute('d', 'M' + xd + ' 40 V86'); }
+    function alz(caj, vec) { sCaj.style.setProperty('--w', caj); sVec.style.setProperty('--w', vec); sCaj.querySelector('em').textContent = caj; sVec.querySelector('em').textContent = vec; }
+    function cota(nueva) { var x0 = nueva ? 544 : 617, mid = (x0 + 824) / 2; crL.setAttribute('d', 'M' + x0 + ' 648 H824 M' + x0 + ' 636 V660 M824 636 V660'); crBg.setAttribute('x', mid - (nueva ? 86 : 61)); crBg.setAttribute('width', nueva ? 172 : 122); crT.setAttribute('x', mid); crT.textContent = nueva ? '≈ 90 cm' : '60 cm'; }
     function versiones(a, b, c) { [a, b, c].forEach(function (v, i) { var e = vchips[i].querySelector('b'); e.textContent = v[0]; e.classList.toggle('nueva', !!v[1]); }); }
     function reinicioMed() {
       panel('aj'); miniMedida(false); ve([zmed, maviso, mvistas, bMed, segCaj, segVec], false);
       segCaj.classList.remove('on'); segVec.classList.remove('on');
       [mCaj, mVec].forEach(function (r) { r.classList.remove('on'); }); vCaj.textContent = '60'; vVec.textContent = '60';
+      ve([aCaj, aVec, mEnter, cotaR, genmed], false); fCaj.classList.remove('edita'); vCaj.classList.remove('sel');
+      alz(60, 60); sCaj.classList.remove('on'); sVec.classList.remove('on'); cota(false);
+      gFilas.forEach(function (g) { g.querySelector('u').style.width = '0'; g.querySelector('b').textContent = ''; });
+      v1b.classList.remove('barre');
       versiones(['v3'], ['v2'], ['v1']);
     }
     var vuela = document.createElement('span'); vuela.className = 'vuela'; dis.appendChild(vuela);
@@ -1605,17 +1773,37 @@
       res.classList.remove('ve'); listo.classList.remove('ve'); v4.classList.remove('ve'); v3.classList.remove('antes'); v3.textContent = 'v3 · Vigente';
       lis.forEach(function (l) { l.classList.remove('ve'); }); vacio.classList.add('ve');
       decir('Otro caso: la clienta pide la cajonera de 90 cm'); cur.classList.add('ve'); await espera(A, t, 1900);
-      await mover(A, t, cur, rel(ptabMed, dis), 700); await clic(A, t, cur, ptabMed); panel('med'); decir('La medida se cambia en la ficha, no en el render');
-      await espera(A, t, 700); zmed.classList.add('ve'); segCaj.classList.add('on'); mCaj.classList.add('on');
-      await mover(A, t, cur, rel(vCaj, dis), 650); await clic(A, t, cur);
-      await teclear(A, t, vCaj, '90'); await espera(A, t, 400);
-      miniMedida(true); segVec.classList.add('on'); mVec.classList.add('on'); vVec.textContent = '30'; maviso.classList.add('ve');
-      decir('El sistema revisa la regla y ajusta la pieza vecina'); await espera(A, t, 1500);
-      mvistas.classList.add('ve'); decir('Sabe en qué vistas aparece la pieza'); await espera(A, t, 1600);
+      await mover(A, t, cur, rel(ptabMed, dis), 700); await clic(A, t, cur, ptabMed); panel('med');
+      decir('La ficha de la sección, en centímetros'); await espera(A, t, 1400);
+      zmed.classList.add('ve'); cotaR.classList.add('ve'); sCaj.classList.add('on'); mCaj.classList.add('on');
+      decir('La cajonera mide hoy 60 cm'); await espera(A, t, 1000);
+      // Se edita el campo: se selecciona el 60 y se escribe 90
+      await mover(A, t, cur, rel(fCaj, dis), 650); await clic(A, t, cur);
+      fCaj.classList.add('edita'); vCaj.classList.add('sel'); decir('Se cambia el valor en la ficha'); await espera(A, t, 700);
+      vCaj.classList.remove('sel'); await teclear(A, t, vCaj, '90'); await espera(A, t, 350);
+      mEnter.classList.add('ve'); await espera(A, t, 450); mEnter.classList.remove('ve'); fCaj.classList.remove('edita');
+      aCaj.textContent = '60'; aCaj.classList.add('ve');
+      // El mueble se mueve: la cajonera crece, la vecina se ajusta
+      decir('El sistema aplica la regla: el mueble sigue midiendo 360 cm');
+      sVec.classList.add('on'); mVec.classList.add('on'); aVec.textContent = '60'; aVec.classList.add('ve');
+      miniMedida(true); cota(true);
+      await animar(A, t, 900, function (e) { var c = Math.round(60 + 30 * e), v = Math.round(60 - 30 * e); alz(c, v); vVec.textContent = v; });
+      maviso.classList.add('ve'); await espera(A, t, 1700);
+      mvistas.classList.add('ve'); decir('Sabe en qué vistas aparece la pieza'); await espera(A, t, 1700);
       bMed.classList.add('ve'); await mover(A, t, cur, rel(bMed, dis), 650); await clic(A, t, cur, bMed);
-      bMed.classList.remove('ve'); decir('Actualizando Vista 1 y Vista 2…'); await espera(A, t, 1500);
-      zmed.classList.remove('ve'); verVista(1, '1b'); versiones(['v4', 1], ['v3', 1], ['v1']); decir(null);
-      listo.innerHTML = '<b>Vista 1 · v4</b> · cajonera a 90 cm, proporción aproximada'; listo.classList.add('ve'); await espera(A, t, 3600);
+      bMed.classList.remove('ve'); decir(null); cotaR.classList.remove('ve');
+      // Generación de las vistas
+      genmed.classList.add('ve'); await espera(A, t, 300);
+      for (var g = 0; g < 2; g++) {
+        var u = gFilas[g].querySelector('u');
+        await animar(A, t, 1300, function (e) { u.style.width = (e * 100) + '%'; });
+        gFilas[g].querySelector('b').textContent = '✓';
+      }
+      await espera(A, t, 400); genmed.classList.remove('ve'); zmed.classList.remove('ve');
+      v1b.classList.add('barre'); verVista(1, '1b'); versiones(['v4', 1], ['v3', 1], ['v1']);
+      await espera(A, t, 1300); cotaR.classList.add('ve');
+      listo.innerHTML = '<b>Vista 1 · v4</b> · cajonera ≈ 90 cm, proporción aproximada'; listo.classList.add('ve'); await espera(A, t, 3600);
+      cotaR.classList.remove('ve');
       await mover(A, t, cur, rel(vchips[1], dis), 700); await clic(A, t, cur, vchips[1]); verVista(2, '2b');
       listo.innerHTML = '<b>Vista 2 · v3</b> · el mismo cambio, visto de lado'; await espera(A, t, 3600);
       await mover(A, t, cur, rel(vchips[2], dis), 700); await clic(A, t, cur, vchips[2]); verVista(3, '3');
@@ -1633,6 +1821,49 @@
 
 </script>
 
+
+<script>
+  /* Demostración: cómo se crea una vista (secciones → cámara → generación) */
+  (function () {
+    var raiz = document.querySelector('[data-nv]');
+    if (!raiz || !document.documentElement.classList.contains('mo') || !('IntersectionObserver' in window)) return;
+    var q = function (x) { return raiz.querySelector(x); }, qa = function (x) { return raiz.querySelectorAll(x); };
+    var pasos = qa('.nv-pasos li'), secs = qa('.nv-sec'), sts = qa('.nv-st'), cam = q('.nv-cam'), cono = q('.nv-cono'), mira = q('.nv-mira'),
+        cur = q('.nv-cursor'), plano = q('.nv-plano'), svg = q('.nv-plano svg'), refs = qa('.nv-ref'), gen = q('.nv-gen'), barra = q('.nv-gen u'),
+        img = q('.nv-res img'), et = q('.nv-et'), vacio = q('.nv-vacio');
+    var visible = false, tok = 0, corre = false;
+    function espera(t, ms) { return new Promise(function (ok, no) { function l() { if (t !== tok) return no('alto'); if (visible) return ok(); setTimeout(l, 250); } setTimeout(l, ms); }); }
+    function animar(t, ms, fn) { return new Promise(function (ok, no) { var t0 = null; function f(ts) { if (t !== tok) return no('alto'); if (t0 === null) t0 = ts; var e = Math.min(1, (ts - t0) / ms); e = e < 0.5 ? 2 * e * e : 1 - Math.pow(-2 * e + 2, 2) / 2; fn(e); if (e < 1) requestAnimationFrame(f); else ok(); } requestAnimationFrame(f); }); }
+    function pt(x, y) { var r = svg.getBoundingClientRect(), c = plano.getBoundingClientRect(); return { x: r.left - c.left + x / 600 * r.width, y: r.top - c.top + y / 440 * r.height }; }
+    function ponCur(x, y) { var p = pt(x, y); cur.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)'; }
+    function paso(n) { pasos.forEach(function (l, i) { l.classList.toggle('on', i === n - 1); l.classList.toggle('hecho', i < n - 1); }); }
+    function ve(els, on) { [].forEach.call(els, function (e) { e.classList.toggle('ve', on); }); }
+    function reinicio() {
+      paso(0); ve(secs, false); ve(sts, false); [].forEach.call(secs, function (x) { x.classList.remove('on'); });
+      ve([cam, mira, cur, gen, img, et], false); ve(refs, false); cono.style.transform = 'scaleY(0)'; barra.style.width = '0'; vacio.style.opacity = 1;
+    }
+    async function ciclo(t) {
+      reinicio(); await espera(t, 700);
+      paso(1); secs[0].classList.add('ve'); await espera(t, 500); sts[0].classList.add('ve'); await espera(t, 400);
+      secs[1].classList.add('ve'); await espera(t, 500); sts[1].classList.add('ve'); await espera(t, 1000);
+      paso(2); secs[1].classList.add('on');
+      cur.style.transition = 'none'; ponCur(520, 140); cur.getBoundingClientRect(); cur.classList.add('ve'); await espera(t, 300);
+      cur.style.transition = 'transform .9s cubic-bezier(.45,0,.2,1), opacity .3s'; ponCur(310, 222); await espera(t, 950);
+      cur.classList.add('press'); await espera(t, 160); cur.classList.remove('press'); cam.classList.add('ve'); await espera(t, 500);
+      cur.style.transition = 'opacity .3s';
+      await animar(t, 1100, function (e) { cono.style.transform = 'scaleY(' + e + ')'; ponCur(310, 222 + 150 * e); });
+      mira.classList.add('ve'); cur.classList.remove('ve'); await espera(t, 1300);
+      paso(3); refs[0].classList.add('ve'); await espera(t, 500); refs[1].classList.add('ve'); await espera(t, 700);
+      gen.classList.add('ve'); await animar(t, 1800, function (e) { barra.style.width = (e * 100) + '%'; });
+      gen.classList.remove('ve'); vacio.style.opacity = 0; img.classList.add('ve'); await espera(t, 500); et.classList.add('ve');
+      paso(4); await espera(t, 5000);
+    }
+    new IntersectionObserver(function (es) {
+      visible = es[0].isIntersecting;
+      if (visible && !corre) { corre = true; var t = ++tok; (async function () { try { while (true) await ciclo(t); } catch (e) {} corre = false; })(); }
+    }, { threshold: 0.3 }).observe(raiz);
+  })();
+</script>
 
 </body>
 </html>
